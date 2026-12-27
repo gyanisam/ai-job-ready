@@ -1,6 +1,8 @@
 title: Prompts that hold up
 lead: A good prompt is not a magic phrase. It is a clear brief, the kind you would give a smart colleague on their first day.
 
+@shift I look for the perfect magic prompt. | I give a clear brief, test it on real cases, and save the version that wins.
+
 ## What to include
 
 - **The task.** Say what you want done, in one sentence.
@@ -19,7 +21,7 @@ The strong one is not cleverer. It has simply stopped expecting the model to rea
 
 ## Rules and input are different things
 
-Most APIs let you send **system instructions** apart from the user's message. Put your permanent rules there and the customer's words in the normal input. This keeps your code tidy, though it does not make the rules unbreakable. Lesson 9 shows why.
+Most APIs let you send **system instructions** apart from the user's message. Put your permanent rules there and the customer's words in the normal input. This keeps your code tidy, though it does not make the rules unbreakable. Lesson {{safety-cost}} shows why.
 
 ## Ask for data, not prose
 

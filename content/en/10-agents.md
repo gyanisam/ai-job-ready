@@ -1,6 +1,8 @@
 title: Tools and agents
 lead: A chatbot talks. An agent can also do things, such as look up an order. That is why agents are useful, and also why they need a leash.
 
+@shift AI tells me what to do, and I click the buttons. | AI does the safe steps itself, and stops for me where a mistake would hurt.
+
 ## Tools
 
 A model cannot open your database. You can describe a **tool**, which is a function in your code. The model then replies with a request such as "run order_status with A101".

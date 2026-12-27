@@ -2,6 +2,7 @@
 const { ui, demo, shop } = JSON.parse(document.getElementById("data").textContent);
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const LOCALE = document.body.dataset.lang === "hi" ? "en-IN" : "en-US";
 const fill = (text, values) => text.replace(/\{(\w)\}/g, (_, key) => values[key]);
 
 /* Saved state. The site still works if the browser blocks storage. */
@@ -75,7 +76,7 @@ showMarks();
 /* The home button continues at the first unfinished lesson. */
 const go = $("#go");
 if (go) {
-  const lessons = $$(".ledger li").map((li) => li.dataset.lesson);
+  const lessons = $$(".ledger [data-lesson]").map((li) => li.dataset.lesson);
   const at = lessons.findIndex((slug) => !marksOf(slug).done);
   if (at > 0) { go.href = `${lessons[at]}.html`; go.textContent = `${ui.resume} ${at + 1}`; }
 }
@@ -113,6 +114,141 @@ function el(tag, props = {}, ...children) {
 }
 
 const demos = {
+  fit(root, t) {
+    const answers = [null, null, null, null];
+    const verdict = el("p", { className: "say" });
+    const why = el("p");
+    const out = el("div", { className: "verdict" }, verdict, why);
+    out.setAttribute("aria-live", "polite");
+    const draw = () => {
+      const [rule, facts, check, cheap] = answers;
+      // The first question that settles the matter wins, so later ones may stay open.
+      const key = rule ? "rule" : rule === null || facts === null ? null : !facts ? "facts" : check === null ? null : !check ? "check" : cheap === null ? null : cheap ? "full" : "draft";
+      verdict.textContent = key ? t.out[key][0] : "";
+      why.textContent = key ? t.out[key][1] : "";
+      out.hidden = !key;
+    };
+    const rows = t.qs.map((q, i) => el("fieldset", {}, el("legend", { textContent: q }), ...[[true, t.yes], [false, t.no]].map(([value, label]) => {
+      const input = el("input", { type: "radio", name: `fit${i}`, id: `fit${i}${value}` });
+      input.addEventListener("change", () => { answers[i] = value; draw(); });
+      return el("label", { htmlFor: input.id }, input, ` ${label}`);
+    })));
+    root.append(el("label", { htmlFor: "fit-name", textContent: t.name }), el("input", { type: "text", id: "fit-name", placeholder: t.ph, autocomplete: "off" }), ...rows, out);
+    draw();
+  },
+
+  memory(root, t) {
+    const size = el("input", { type: "range", min: 1, max: 70, step: 1, value: 8, id: "mem-size" });
+    const shown = el("span");
+    const bits = el("select", { id: "mem-bits" }, ...[16, 8, 4].map((b) => el("option", { value: b, textContent: b })));
+    bits.value = "4";
+    const out = el("p", { className: "say" });
+    out.setAttribute("aria-live", "polite");
+    const draw = () => {
+      shown.textContent = `${size.value}B`;
+      const gb = (size.value * bits.value) / 8;
+      out.replaceChildren(`${t.out} `, el("b", { textContent: `${Number(gb.toFixed(1))} GB` }));
+    };
+    size.addEventListener("input", draw);
+    bits.addEventListener("change", draw);
+    root.append(el("label", { htmlFor: "mem-size" }, `${t.size}: `, shown), size, el("label", { htmlFor: "mem-bits", textContent: t.bits }), bits, out, el("small", { textContent: t.note }));
+    draw();
+  },
+
+  lora(root, t) {
+    const ranks = [1, 2, 4, 8, 16, 32, 64, 128];
+    const width = el("select", { id: "lora-width" }, ...[1024, 2048, 4096].map((w) => el("option", { value: w, textContent: `${w} × ${w}` })));
+    width.value = "4096";
+    const rank = el("input", { type: "range", min: 0, max: ranks.length - 1, step: 1, value: 4, id: "lora-rank" });
+    const shown = el("span");
+    const out = el("div");
+    out.setAttribute("aria-live", "polite");
+    const line = (label, count, share) => {
+      const bar = el("i");
+      bar.style.width = `${share}%`;
+      return el("div", { className: "count" }, el("span", { textContent: label }), el("b", { textContent: count.toLocaleString(LOCALE) }), bar);
+    };
+    const draw = () => {
+      const d = Number(width.value);
+      const r = ranks[rank.value];
+      const share = (2 * d * r * 100) / (d * d);
+      shown.textContent = r;
+      out.replaceChildren(line(t.full, d * d, 100), line(`${t.lora} (${Number(share.toFixed(2))}% ${t.share})`, 2 * d * r, share));
+    };
+    width.addEventListener("change", draw);
+    rank.addEventListener("input", draw);
+    root.append(el("label", { htmlFor: "lora-width", textContent: t.width }), width, el("label", { htmlFor: "lora-rank" }, `${t.rank}: `, shown), rank, out, el("small", { textContent: t.note }));
+    draw();
+  },
+
+  route(root, t) {
+    const out = el("div", { className: "verdict", hidden: true });
+    out.setAttribute("aria-live", "polite");
+    const buttons = t.opts.map(([problem, fix, why]) => {
+      const button = el("button", { type: "button", textContent: problem });
+      button.addEventListener("click", () => {
+        for (const other of buttons) other.setAttribute("aria-pressed", other === button);
+        out.hidden = false;
+        out.replaceChildren(el("p", { className: "say", textContent: fix }), el("p", { textContent: why }));
+      });
+      return button;
+    });
+    root.append(el("p", { className: "label", textContent: t.ask }), el("div", { className: "choices" }, ...buttons), out);
+  },
+
+  value(root, t) {
+    const start = { n: 2000, min: 6, rate: 300, share: 60, check: 1, run: 3000, setup: 60000 };
+    const inputs = {};
+    const out = el("ul");
+    out.setAttribute("aria-live", "polite");
+    const money = (x) => Math.round(x).toLocaleString(LOCALE);
+    const draw = () => {
+      const v = Object.fromEntries(Object.keys(start).map((k) => [k, Math.max(0, Number(inputs[k].value) || 0)]));
+      const today = (v.n * v.min * v.rate) / 60;
+      const cost = (percent) => {
+        const share = Math.min(percent, 100) / 100;
+        return (v.n * (share * v.check + (1 - share) * v.min) * v.rate) / 60 + v.run;
+      };
+      const gain = today - cost(v.share);
+      const half = today - cost(Math.min(v.share, 100) / 2);
+      const line = (label, value, bad) => el("li", {}, `${label}: `, el("b", { textContent: value, className: bad ? "bad" : "" }));
+      out.replaceChildren(
+        line(t.today, money(today)),
+        line(t.after, money(cost(v.share))),
+        line(t.gain, money(gain), gain <= 0),
+        line(t.back, gain > 0 ? (v.setup / gain).toFixed(1) : t.never, gain <= 0),
+        line(t.half, money(half), half <= 0),
+      );
+    };
+    const fields = el("div", { className: "fields" }, ...Object.keys(start).map((k) => {
+      inputs[k] = el("input", { type: "number", min: 0, step: "any", value: start[k], id: `value-${k}`, inputMode: "decimal" });
+      inputs[k].addEventListener("input", draw);
+      return el("div", {}, el("label", { htmlFor: `value-${k}`, textContent: t[k] }), inputs[k]);
+    }));
+    root.append(fields, out, el("small", { textContent: t.note }));
+    draw();
+  },
+
+  canvas(root, t) {
+    let saved = {};
+    try { saved = JSON.parse(store.get("canvas")) || {}; } catch { /* start empty */ }
+    const boxes = t.fields.map(([key, label]) => {
+      const box = el("textarea", { id: `canvas-${key}`, rows: 3, value: saved[key] || "" });
+      box.addEventListener("input", () => { saved[key] = box.value; store.set("canvas", JSON.stringify(saved)); });
+      return el("div", {}, el("label", { htmlFor: box.id, textContent: label }), box);
+    });
+    root.append(...boxes);
+    if (!navigator.clipboard) return;
+    const button = el("button", { type: "button", textContent: t.copy });
+    button.addEventListener("click", async () => {
+      const text = [t.title, ...t.fields.map(([key, label]) => `${label}\n${saved[key] || ""}`)].join("\n\n");
+      try { await navigator.clipboard.writeText(text); } catch { return; }
+      button.textContent = t.copied;
+      setTimeout(() => { button.textContent = t.copy; }, 1800);
+    });
+    root.append(button);
+  },
+
   next(root, t) {
     const base = [["7", 0.46], ["30", 0.24], ["14", 0.17], ["15", 0.09], ["90", 0.04]];
     let probs = [];
@@ -200,7 +336,7 @@ const demos = {
     const draw = () => {
       const v = Object.fromEntries(Object.keys(start).map((k) => [k, Math.max(0, Number(inputs[k].value) || 0)]));
       const cost = (v.q * 30 * (v.i * v.pi + v.o * v.po)) / 1e6;
-      out.replaceChildren(`${t.out}: `, el("b", { textContent: cost.toLocaleString("en-IN", { maximumFractionDigits: 2 }) }));
+      out.replaceChildren(`${t.out}: `, el("b", { textContent: cost.toLocaleString(LOCALE, { maximumFractionDigits: 2 }) }));
     };
     const fields = el("div", { className: "fields" }, ...Object.keys(start).map((k) => {
       inputs[k] = el("input", { type: "number", min: 0, step: "any", value: start[k], id: `cost-${k}`, inputMode: "decimal" });

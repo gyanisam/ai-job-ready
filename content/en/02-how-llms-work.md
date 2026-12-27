@@ -1,6 +1,8 @@
 title: How an LLM works
 lead: A large language model does one thing: it predicts the next piece of text. Once you understand that, its strange behaviour stops being strange.
 
+@shift It answered confidently, so it must know. | It produced likely text. What did it have in front of it, and how do I check?
+
 ## Tokens
 
 A model does not read words. It reads **tokens**, which are small chunks of text. A token can be a whole word, part of a word or a punctuation mark.

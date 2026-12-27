@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA, एक-एक step में | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="LoRA से आप बड़े model को एक नई आदत सिखा सकते हैं। Train सिर्फ़ एक छोटा-सा जोड़ होता है, model को कोई हाथ नहीं लगाता।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/lora.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="lora">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/lora.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li class="part"><h3>सोच बदलिए</h3><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="ai-first"><a href="ai-first.html"><span class="n">3</span><span class="t">AI-first सोचिए</span></a><span class="m" data-marks="ai-first"></span></li>
+<li data-lesson="delegate"><a href="delegate.html"><span class="n">4</span><span class="t">काम सौंपिए, समझाइए, जाँचिए</span></a><span class="m" data-marks="delegate"></span></li></ol></li>
+<li class="part"><h3>Bot बनाइए और जाँचिए</h3><ol><li data-lesson="first-call"><a href="first-call.html"><span class="n">5</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">6</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">7</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">8</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">9</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">10</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">11</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="build-with-ai"><a href="build-with-ai.html"><span class="n">12</span><span class="t">Coding agent के साथ बनाइए</span></a><span class="m" data-marks="build-with-ai"></span></li></ol></li>
+<li class="part"><h3>Models और LoRA</h3><ol><li data-lesson="models"><a href="models.html"><span class="n">13</span><span class="t">Model के अंदर क्या है</span></a><span class="m" data-marks="models"></span></li>
+<li data-lesson="lora"><a href="lora.html" aria-current="page"><span class="n">14</span><span class="t">LoRA, एक-एक step में</span></a><span class="m" data-marks="lora"></span></li>
+<li data-lesson="train-lora"><a href="train-lora.html"><span class="n">15</span><span class="t">अपना पहला LoRA train कीजिए</span></a><span class="m" data-marks="train-lora"></span></li></ol></li>
+<li class="part"><h3>इसे फ़ायदे में बदलिए</h3><ol><li data-lesson="use-cases"><a href="use-cases.html"><span class="n">16</span><span class="t">Business की समस्या से use case तक</span></a><span class="m" data-marks="use-cases"></span></li>
+<li data-lesson="redesign"><a href="redesign.html"><span class="n">17</span><span class="t">पूरा workflow नए सिरे से बनाइए</span></a><span class="m" data-marks="redesign"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">18</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">19</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></li></ol></details></nav>
+<main id="main"><article>
+<h1>LoRA, एक-एक step में</h1>
+<p class="lead">LoRA से आप बड़े model को एक नई आदत सिखा सकते हैं। Train सिर्फ़ एक छोटा-सा जोड़ होता है, model को कोई हाथ नहीं लगाता।</p>
+<dl class="shift"><div><dt>पुरानी आदत</dt><dd>हमारा AI हमारे जैसा नहीं बोलता। चलो अपना model train करते हैं।</dd></div><div><dt>AI-first</dt><dd>पहले उदाहरणों वाला बेहतर prompt आज़माइए। आदत फिर भी न टिके, तो छोटा जोड़ train कीजिए और साबित कीजिए कि उससे फ़ायदा हुआ।</dd></div></dl>
+<h2>यह किस समस्या का हल है</h2>
+<p><strong>Fine-tuning</strong> यानी बने-बनाए model को अपने उदाहरणों पर थोड़ा और train करना। Full fine-tuning हर weight बदलता है। उसमें बहुत memory लगती है, और हर काम के लिए पूरे size की एक और copy बनती है।</p>
+<p><strong>LoRA</strong> यानी low-rank adaptation। वह असली weights को <strong>freeze</strong> कर देता है और उनके बगल में थोड़े-से नए weights train करता है।</p>
+<h2>तरकीब</h2>
+<p>एक छपी हुई किताब सोचिए। Full fine-tuning पूरी किताब दोबारा छापता है। LoRA पन्नों पर sticky notes लगाता है। किताब वही रहती है, और notes हटाए भी जा सकते हैं।</p>
+<p>Numbers में, model की एक layer में weights की एक बड़ी चौकोर table होती है, <strong>W</strong>।</p>
+<ol>
+<li>Training, W में कुछ बदलाव चाहती है। इस बदलाव को <strong>D</strong> कहिए। वह W जितना ही बड़ा है।</li>
+<li>LoRA दाँव लगाता है कि काम का बदलाव सरल होता है, और दो पतली tables से बन सकता है: <strong>D = B × A</strong>।</li>
+<li>इन पतली tables की चौड़ाई को <strong>rank</strong> कहते हैं, यानी <strong>r</strong>। यह छोटा number होता है, जैसे 8 या 16।</li>
+<li>चलते समय model <code>W + B × A × (alpha / r)</code> इस्तेमाल करता है। <strong>Alpha</strong> इस जोड़ का volume है।</li>
+</ol>
+<p>Rank हिलाइए और गिनिए कि train करने को कितना बचा:</p>
+<div class="demo" data-demo="lora"></div>
+<p>LoRA के मूल paper ने GPT-3 पर full fine-tuning के मुक़ाबले क़रीब 10,000 गुना कम numbers train करने की बात कही थी।</p>
+<h2>बिना GPU के चलते हुए देखिए</h2>
+<p>यह file एक ही table से छोटा-सा &quot;model&quot; बनाती है और फिर सिर्फ़ B और A को train करती है। बस NumPy चाहिए: <code>pip install numpy</code>।</p>
+<figure class="code"><figcaption><span>lora_math.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/lora_math.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>import numpy as np
+
+rng = np.random.default_rng(0)
+SIZE = 64
+
+W = rng.normal(size=(SIZE, SIZE))  # the trained model's weights: frozen
+# The new behaviour we want is W plus a change that really has rank 2.
+change = rng.normal(size=(SIZE, 2)) @ rng.normal(size=(2, SIZE)) / 8
+x = rng.normal(size=(500, SIZE))  # example inputs
+wanted = x @ (W + change).T  # example outputs
+
+
+def train(rank, steps=1500, rate=0.05):
+    A = rng.normal(size=(rank, SIZE)) / 8  # starts small and random
+    B = np.zeros((SIZE, rank))  # starts at zero, so nothing changes at first
+    for _ in range(steps):
+        error = x @ (W + B @ A).T - wanted
+        slope = error.T @ x / len(x)
+        A, B = A - rate * B.T @ slope, B - rate * slope @ A.T  # W is never touched
+    error = x @ (W + B @ A).T - wanted
+    return A.size + B.size, (error**2).mean()
+
+
+print(f&quot;Full training would change {W.size} numbers&quot;)
+print(f&quot;Error before training: {((x @ W.T - wanted) ** 2).mean():.3f}&quot;)
+for rank in (1, 2, 4):
+    numbers, error = train(rank)
+    print(f&quot;Rank {rank}: {numbers} numbers trained, error {error:.3f}&quot;)</code></pre></figure>
+<p>यह ऐसा दिखाएगी:</p>
+<ul>
+<li>Full training 4096 numbers बदलती, और error 2.290 से शुरू होता है।</li>
+<li><strong>Rank 1</strong> में 128 numbers train होते हैं, और error सिर्फ़ 0.734 तक गिरता है। इस बदलाव के लिए वह बहुत पतला है।</li>
+<li><strong>Rank 2</strong> में 256 numbers train होते हैं, और error 0.000 हो जाता है।</li>
+<li><strong>Rank 4</strong> में 512 numbers train होते हैं, पर फ़ायदा और नहीं बढ़ता।</li>
+</ul>
+<p>यहाँ बदलाव जानबूझकर rank 2 का बनाया गया है, इसलिए rank 2 काफ़ी है। असली model में यह number पता नहीं होता। आप कुछ ranks आज़माते हैं और फ़ैसला evals करते हैं।</p>
+<p>B शून्य से शुरू होता है, इसलिए पहले step पर model ठीक पहले जैसा ही चलता है।</p>
+<h2>QLoRA</h2>
+<p><strong>QLoRA</strong> यही करता है, बस जोड़ की training के दौरान freeze किए model को 4 bits में रखता है। इससे बहुत memory बचती है। इसे बनाने वालों ने 65 अरब weights वाले model को 48 GB के एक ही GPU पर tune किया था।</p>
+<h2>एक model, कई आदतें</h2>
+<p>Train किए हुए जोड़ को <strong>adapter</strong> कहते हैं। यह छोटी file होती है, इसलिए आप:</p>
+<ul>
+<li>एक base model रखकर हर customer या काम के लिए अलग adapter लगा सकते हैं।</li>
+<li>Adapter हटाकर पुराना model वापस पा सकते हैं।</li>
+<li>उसे weights में <strong>merge</strong> कर सकते हैं, अगर हमेशा वही एक चाहिए।</li>
+</ul>
+<p>Adapter सिर्फ़ उसी base model पर चलता है जिस पर वह train हुआ था।</p>
+<h2>LoRA किसमें अच्छा, किसमें बुरा</h2>
+<ul>
+<li><strong>अच्छा:</strong> तय शैली या format, एक सीमित काम जैसे messages छाँटना, या छोटे model से वह एक काम करवाना जिसके लिए बड़ा model लगता था।</li>
+<li><strong>बुरा:</strong> बदलने वाली जानकारी, जैसे prices और policies। उसके लिए retrieval है, lesson <a href="retrieval.html">7</a> वाला।</li>
+<li><strong>बुरा:</strong> जो काम साफ़ prompt और तीन उदाहरणों से पहले ही हो रहा है।</li>
+</ul>
+<aside class="try"><h2>अब आपकी बारी</h2><p><code>lora_math.py</code> में जो <code>2</code> चाहे गए बदलाव का rank तय करता है, उसे दोनों जगह <code>6</code> कर दीजिए। अंदाज़ा लगाइए कि अब कौन-से ranks काफ़ी होंगे, उन्हें आख़िरी loop में जोड़िए और चलाइए।</p></aside>
+<h2>स्रोत</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2106.09685">LoRA का मूल paper (अंग्रेज़ी)</a></li>
+<li><a href="https://arxiv.org/abs/2305.14314">QLoRA का paper (अंग्रेज़ी)</a></li>
+</ul>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="lora">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">LoRA असली weights के साथ क्या करता है?</h3>
+<button type="button" class="opt" data-right="0" data-note="यह training नहीं, दुश्मनी है।"><span>जो पसंद नहीं आते उन्हें मिटा देता है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। किताब वही रहती है, notes बदलते हैं।"><span>उन्हें freeze रखता है और बगल में छोटे नए weights train करता है</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वह full fine-tuning है, अपने पूरे bill के साथ।"><span>सबको थोड़ा-थोड़ा बेहतर बना देता है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">ज़्यादा rank से क्या मिलता है?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। तब बढ़ाइए जब evals कहें, तब नहीं जब अहंकार कहे।"><span>जटिल बदलाव के लिए ज़्यादा जगह, और train करने को ज़्यादा numbers</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वह दूसरी वाली rank है। कोशिश अच्छी थी।"><span>दफ़्तर में बेहतर पद</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="बदलने की जगह मिली है, डिग्री नहीं।"><span>दुनिया की ज़्यादा जानकारी वाला model</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">दुकान के prices हर हफ़्ते बदलते हैं। उन पर LoRA train करें?</h3>
+<button type="button" class="opt" data-right="0" data-note="आपने पछतावे का subscription ले लिया।"><span>हाँ, हर हफ़्ते, उम्र भर</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="अब वह पुराने prices ज़्यादा quality में बताएगा।"><span>हाँ, पर ऊँचे rank पर</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। बदलने वाली जानकारी retrieval में रहती है, weights में नहीं।"><span>नहीं, ज़रूरत पड़ने पर prices ढूँढकर दें</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="models.html" rel="prev"><small>पिछला</small>Model के अंदर क्या है</a><a href="train-lora.html" rel="next"><small>अगला</small>अपना पहला LoRA train कीजिए</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"fit":{"name":"आपका काम","ph":"जैसे: customers के reviews का जवाब देना","qs":["जवाब पूरी तरह किसी तय नियम या formula से निकलता है","AI को सारी ज़रूरी जानकारी दी जा सकती है","ख़ुद करने से जल्दी नतीजा जाँचा जा सकता है","गलती सस्ती है और आसानी से सुधर सकती है"],"yes":"हाँ","no":"नहीं","out":{"rule":["सीधा code या spreadsheet लीजिए।","जो नियम कभी नहीं बदलता, उसे अंदाज़ा लगाने वाला model नहीं चाहिए।"],"facts":["पहले जानकारी जुटाइए।","उसके बिना AI ख़ाली जगह को पूरे भरोसे से कहानी से भर देगा।"],"check":["काम अपने पास रखिए। AI से सिर्फ़ ideas और सवाल लीजिए।","जिसे जाँच नहीं सकते, उस पर दस्तख़त भी नहीं कर सकते।"],"draft":["Draft AI बनाए, हर एक को मंज़ूरी आप दें।","जाँचना जल्दी हो जाता है, पर गलती चुभेगी।"],"full":["सौंप दीजिए, और कुछ नमूने जाँचते रहिए।","गलती सस्ती है और दिख जाती है। फिर भी हर हफ़्ते कुछ पढ़िए, क्योंकि सस्ती का मतलब कभी नहीं, यह नहीं होता।"]}},"memory":{"size":"Weights, अरब में","bits":"हर weight के bits","out":"सिर्फ़ weights के लिए चाहिए क़रीब","note":"अरब weights × bits ÷ 8 = GB। 4-bit वाली असली files अक्सर थोड़ी बड़ी होती हैं।"},"lora":{"width":"Table का size (model की चौड़ाई)","rank":"Rank","full":"Full fine-tuning train करता है","lora":"LoRA train करता है","share":"table का","note":"यह weights की एक चौकोर table का हिसाब है। Model में ऐसी बहुत सारी होती हैं।"},"route":{"ask":"बिगड़ क्या रहा है?","opts":[["कोई तय नियम हाथ से लागू हो रहा है","सीधा code","नियम पूरा लिखा जा सकता है, तो उसे code में लिखिए। वह सटीक, सस्ता और जाँचने में आसान है।"],["जवाब में हमारी जानकारी नहीं है, या पुरानी है","Retrieval (RAG)","Model को सही समय पर सही पन्ना चाहिए। Training से आज की जानकारी weights में जम जाएगी।"],["जानकारी सही है, पर अंदाज़, format या label गलत है","उदाहरणों वाला बेहतर prompt, फिर LoRA","बर्ताव दिखाकर सिखाया जा सकता है। अच्छा prompt भी test में fail हो और मात्रा ज़्यादा हो, तो सही उदाहरणों पर LoRA train कीजिए।"],["Quality अच्छी है, पर धीमा या महँगा है","कम text और छोटा model, फिर LoRA","पहले prompt छोटा कीजिए और छोटे models आज़माइए। छोटा model ज़रा-सा चूके, तो LoRA उसे पार करा सकता है।"],["कई systems में कई steps करने पड़ते हैं","Script, या सीमाओं वाला agent","Steps तय हैं तो script। रास्ता बदलता रहता है तो agent, और जो वापस न हो सके उस पर इंसान की मंज़ूरी।"],["पक्का नहीं, बस सबको AI चाहिए","रुकिए, और काम होते हुए देखिए","जो लोग यह काम करते हैं, उनके साथ एक घंटा बैठिए। जिस समस्या का नाम ही न पता हो, उसकी कोई तकनीक नहीं होती।"]]},"value":{"n":"महीने में कितने काम","min":"आज हर काम में minutes","rate":"एक घंटे के काम का खर्च","share":"AI कितना हिस्सा सँभालेगा, % में","check":"AI का हर नतीजा जाँचने में minutes","run":"चलाने का महीने का खर्च","setup":"बनाने का खर्च","today":"आज का खर्च, हर महीने","after":"बाद का खर्च, हर महीने","gain":"हर महीने फ़ायदा","back":"बनाने का खर्च कितने महीनों में निकलेगा","never":"इन numbers पर कभी नहीं","half":"AI उसका आधा ही सँभाले, तो हर महीने फ़ायदा","note":"सारे numbers उदाहरण हैं। हर जगह एक ही currency रखिए।"},"canvas":{"fields":[["result","किसे, कौन-सा नतीजा चाहिए?"],["today","आज कैसे होता है? Steps, समय और गलतियाँ"],["remove","कौन-से steps पूरी तरह हट सकते हैं?"],["ai","AI क्या करेगा, और किस जानकारी से?"],["people","इंसान या सीधे code के पास क्या रहेगा, और क्यों?"],["fail","AI गलत हो या पक्का न हो, तब क्या होगा?"],["proof","जाँचेंगे कैसे, और किस बात पर रुक जाएँगे?"]],"copy":"Sheet copy करें","copied":"Copy हो गई","title":"AI-first workflow sheet"},"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

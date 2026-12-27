@@ -1,6 +1,8 @@
 title: Resume and interview
 lead: You have done the work. Now say it clearly, without the word "passionate".
 
+@shift I list the AI tools that I have used. | I explain what I handed to AI, what I kept, and how I knew that it was right.
+
 ## Fix the resume
 
 Describe what you built, how you measured it and what changed.
@@ -25,7 +27,19 @@ They predict likely text and do not check facts. I supply the facts through retr
 @end
 
 @card When would you use RAG, and when fine-tuning?
-RAG is for facts, especially facts that change or are private. Fine-tuning is for behaviour, such as a fixed style or a narrow task with many examples. I start with a good prompt, then RAG, and fine-tune only if evals show a gap.
+RAG is for facts, especially facts that change or are private. Fine-tuning is for behaviour, such as a fixed style or a narrow task with many examples. I start with a good prompt, add RAG if facts are missing, and fine-tune only if evals show a gap that is left.
+@end
+
+@card Explain LoRA to a manager in 30 seconds.
+The model is a printed textbook. Reprinting it for each client is expensive. LoRA adds sticky notes: a small file that teaches one habit, while the book stays the same. It suits a fixed style or a narrow job at high volume. It does not suit facts that change, because those are looked up.
+@end
+
+@card A client says, "We want AI." What do you do first?
+I ask which repeated task hurts, and measure what it costs today. Then I find out what is failing: facts, behaviour, cost or a fixed rule. That picks the smallest fix, which is sometimes no AI. I agree the test and the stop rule before I build.
+@end
+
+@card How do you use AI in your own work, and where do you refuse to?
+Give one real example of each. Say what you handed over, how you checked it, and what you kept because a mistake would be costly or because you must be able to answer for it.
 @end
 
 @card Your bot gave a customer a wrong answer. Walk me through it.
@@ -59,7 +73,7 @@ Record yourself explaining your project in 90 seconds. Listen to it once. It wil
 
 ? The interviewer asks something you do not know. What do you do?
 - Produce a confident answer from thin air | You have become the hallucination.
-* Say so, then explain how you would find out | Correct. You taught a bot to do this in lesson 6. Your turn.
+* Say so, then explain how you would find out | Correct. You taught a bot to do this in lesson {{i-dont-know}}. Your turn.
 - Blame the Wi-Fi | It is an in-person interview.
 
 ? Which line belongs on the resume?

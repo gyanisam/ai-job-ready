@@ -1,6 +1,8 @@
 title: Give it the facts (RAG)
 lead: If a model does not know your refund policy, a bigger model does not know it either. Give it the policy.
 
+@shift The model should know our business. | We keep our knowledge clean and findable, and hand over the right page at the right moment.
+
 ## The idea
 
 **RAG** stands for retrieval-augmented generation. The name is heavy, but the idea is light. It is an open-book exam:

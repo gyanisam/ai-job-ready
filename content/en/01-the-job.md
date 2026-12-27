@@ -1,6 +1,8 @@
 title: What the job really is
 lead: Most AI jobs do not involve inventing AI. They involve making an existing model useful, safe and boringly reliable.
 
+@shift I use AI tools, so I am ready for an AI job. | I can take a real problem, redesign the work around AI, and prove that the result is better.
+
 ## The role this course aims at
 
 This course prepares you for **applied AI** work. You take a model that someone else trained and build a product around it. You may see it advertised as AI engineer, GenAI developer, LLM engineer or agent engineer.
@@ -28,7 +30,11 @@ Most of those ads came from Hacker News and European job boards, so read them as
 - **India is growing, but unevenly.** Naukri reported AI and ML hiring up 20% in October and November 2026 compared with a year earlier, while fresher hiring stayed flat.
 - **Proof matters.** 17% of the ads asked for a portfolio, GitHub or side projects. Only 12% asked for any degree.
 
-So the plan is simple. Build one real thing, test it properly, and learn to explain it. This course builds that one thing: a support bot for a small shop.
+So the plan has three parts:
+
+1. **Think AI-first.** Learn to see which work should change, and which should not.
+2. **Build one real thing.** You make a support bot for a small shop, test it, and learn how models and LoRA work.
+3. **Turn it into value.** You find a business problem, redesign the work around it, and learn to explain it.
 
 @try
 Open any job site and read five ads for "AI engineer" or "GenAI developer" in your city. Write down every skill that appears in three or more of them. That list beats any influencer's roadmap, including this one.

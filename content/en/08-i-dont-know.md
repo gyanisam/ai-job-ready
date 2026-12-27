@@ -1,6 +1,8 @@
 title: Teach it to say "I don't know"
 lead: A bot that admits it does not know loses one answer. A bot that bluffs loses the customer.
 
+@shift The bot must answer everything. | The bot answers what it can support, and hands over the rest with the facts attached.
+
 ## Why it bluffs
 
 A model is built to continue text, so silence does not come naturally. If you do not give it a way out, it will find you an answer. Any answer.

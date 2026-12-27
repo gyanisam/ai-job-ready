@@ -1,7 +1,11 @@
 title: Build proof
 lead: One finished project that you can defend beats ten tutorials that you copied. Now you turn the shop bot into yours.
 
+@shift I built a chatbot. | I changed how a piece of work gets done, and here are the numbers before and after.
+
 ## Choose a real problem
+
+Start from the sheet that you filled in for lesson {{redesign}}. If you skipped it, go back. It is the difference between a project and a toy.
 
 Pick one user with one annoying question that keeps coming back. Some ideas:
 
@@ -26,7 +30,9 @@ A reviewer may give you one minute. Put these at the top:
 
 - The problem, in one sentence.
 - A link to try it, and a screenshot.
+- How the work was done before and how it runs now, with the time or errors saved.
 - A small table with the eval score before and after your main changes.
+- Which steps you kept for people or plain code, and why.
 - What it still gets wrong, and what you would do next.
 - The cost per 100 questions.
 

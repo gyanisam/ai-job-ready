@@ -1,6 +1,8 @@
 title: Python and your first API call
 lead: An app talks to a model through an API: you send text, you get text back. Your first call takes about ten lines.
 
+@shift I open a chat window every time I need this. | If I do it every week, it becomes a small program that runs without me.
+
 ## The Python you need first
 
 You do not need all of Python. Start with these:
@@ -38,7 +40,7 @@ Run it with `python hello.py`. If you see one sentence, you have built an AI app
 - **Model not found:** models get retired. Pick a current name from the [model and price list](https://ai.google.dev/pricing).
 
 @try
-Change the `input` to ask for the explanation in Hindi. Then run the same prompt three times and compare the answers. They may differ, and you know why from lesson 2.
+Change the `input` to ask for the explanation in Hindi. Then run the same prompt three times and compare the answers. They may differ, and you know why from lesson {{how-llms-work}}.
 @end
 
 ? Where should the API key live?

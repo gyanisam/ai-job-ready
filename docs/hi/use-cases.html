@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business की समस्या से use case तक | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="LoRA कोई नहीं ख़रीदता। लोग ख़रीदते हैं कम छूटे हुए orders, जल्दी जवाब या कम खर्च। इस lesson में सीखिए कि समस्या से सही तरह के AI तक कैसे पहुँचें, या इस नतीजे तक कि AI चाहिए ही नहीं।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/use-cases.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="use-cases">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/use-cases.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li class="part"><h3>सोच बदलिए</h3><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="ai-first"><a href="ai-first.html"><span class="n">3</span><span class="t">AI-first सोचिए</span></a><span class="m" data-marks="ai-first"></span></li>
+<li data-lesson="delegate"><a href="delegate.html"><span class="n">4</span><span class="t">काम सौंपिए, समझाइए, जाँचिए</span></a><span class="m" data-marks="delegate"></span></li></ol></li>
+<li class="part"><h3>Bot बनाइए और जाँचिए</h3><ol><li data-lesson="first-call"><a href="first-call.html"><span class="n">5</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">6</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">7</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">8</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">9</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">10</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">11</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="build-with-ai"><a href="build-with-ai.html"><span class="n">12</span><span class="t">Coding agent के साथ बनाइए</span></a><span class="m" data-marks="build-with-ai"></span></li></ol></li>
+<li class="part"><h3>Models और LoRA</h3><ol><li data-lesson="models"><a href="models.html"><span class="n">13</span><span class="t">Model के अंदर क्या है</span></a><span class="m" data-marks="models"></span></li>
+<li data-lesson="lora"><a href="lora.html"><span class="n">14</span><span class="t">LoRA, एक-एक step में</span></a><span class="m" data-marks="lora"></span></li>
+<li data-lesson="train-lora"><a href="train-lora.html"><span class="n">15</span><span class="t">अपना पहला LoRA train कीजिए</span></a><span class="m" data-marks="train-lora"></span></li></ol></li>
+<li class="part"><h3>इसे फ़ायदे में बदलिए</h3><ol><li data-lesson="use-cases"><a href="use-cases.html" aria-current="page"><span class="n">16</span><span class="t">Business की समस्या से use case तक</span></a><span class="m" data-marks="use-cases"></span></li>
+<li data-lesson="redesign"><a href="redesign.html"><span class="n">17</span><span class="t">पूरा workflow नए सिरे से बनाइए</span></a><span class="m" data-marks="redesign"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">18</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">19</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></li></ol></details></nav>
+<main id="main"><article>
+<h1>Business की समस्या से use case तक</h1>
+<p class="lead">LoRA कोई नहीं ख़रीदता। लोग ख़रीदते हैं कम छूटे हुए orders, जल्दी जवाब या कम खर्च। इस lesson में सीखिए कि समस्या से सही तरह के AI तक कैसे पहुँचें, या इस नतीजे तक कि AI चाहिए ही नहीं।</p>
+<dl class="shift"><div><dt>पुरानी आदत</dt><dd>हमारे पास LoRA है। इसे कहाँ लगाएँ?</dd></div><div><dt>AI-first</dt><dd>बार-बार होने वाला कौन-सा काम हमें सबसे महँगा पड़ता है, और उसमें ठीक-ठीक बिगड़ क्या रहा है?</dd></div></dl>
+<h2>छह steps</h2>
+<ol>
+<li><strong>ऐसा काम ढूँढिए जो बार-बार होता है और चुभता है।</strong> वह कितनी बार होता है, इसे एक बार के खर्च से गुणा कीजिए। ये शब्द सुनिए: &quot;रोज़&quot;, &quot;हर बार करना पड़ता है&quot;, &quot;हम इंतज़ार कर रहे हैं&quot;।</li>
+<li><strong>आज का हाल नापिए।</strong> अभी का समय, खर्च और गलतियाँ लिखिए। इसके बिना किसी नतीजे का कोई मतलब नहीं।</li>
+<li><strong>बताइए कि बिगड़ क्या रहा है।</strong> जानकारी, बर्ताव, खर्च या कोई तय नियम? तकनीक इसी step से चुनी जाती है।</li>
+<li><strong>सबसे छोटा इलाज चुनिए जो चल सकता हो।</strong> अगले पर तभी जाइए जब पिछला आपके test में fail हो।</li>
+<li><strong>तय कीजिए कि जाँचेगा कौन।</strong> गलती की क़ीमत क्या है, और उसे कौन पकड़ेगा?</li>
+<li><strong>फ़ायदे का अंदाज़ा लगाइए और रुकने का नियम बनाइए।</strong> लिख लीजिए कि कौन-सा नतीजा आने पर project बंद कर देंगे।</li>
+</ol>
+<h2>तकनीक step 3 से चुनी जाती है</h2>
+<div class="demo" data-demo="route"></div>
+<p>आम क्रम है: code, फिर prompt, फिर retrieval, और फिर LoRA। हर अगले step को बनाना और सँभालना ज़्यादा महँगा है। ये मिलकर भी चलते हैं: अंदाज़ के लिए LoRA, जानकारी के लिए retrieval।</p>
+<h2>LoRA कब अपनी जगह कमाता है</h2>
+<p>ये पाँच pattern बार-बार मिलते हैं। किसी भी business में इन्हें ढूँढिए:</p>
+<ul>
+<li><strong>एक ही format, भारी मात्रा।</strong> नतीजा हर बार एक जैसा दिखना चाहिए, हज़ारों बार।</li>
+<li><strong>एक सीमित फ़ैसला।</strong> अपने नियमों से छाँटना या tag लगाना, जहाँ नियम समझाने से आसान उदाहरण दिखाना है।</li>
+<li><strong>बड़े model की जगह छोटा।</strong> बड़ा model काम कर रहा है, पर आपकी मात्रा पर बहुत धीमा या महँगा है।</li>
+<li><strong>Data जो बाहर नहीं जा सकता।</strong> छोटा model अपनी ही machines पर चलाना है, और इस एक काम में उसे मदद चाहिए।</li>
+<li><strong>कई clients, एक base।</strong> हर client को छोटा adapter मिलता है, अपना पूरा model नहीं।</li>
+</ul>
+<p>इनमें से कुछ न बैठे, तो शायद आपको LoRA चाहिए ही नहीं।</p>
+<h2>चार हल किए हुए उदाहरण</h2>
+<p>ये काल्पनिक हैं, तरीक़े के अभ्यास के लिए। पहले ख़ुद तय कीजिए, फिर card खोलिए।</p>
+<details><summary>Clinic का staff phone पर बार-बार वही सवाल सुनता है: समय, doctors और जाँच की तैयारी।</summary><p><strong>बिगड़ क्या रहा है:</strong> जानकारी और staff का समय। <strong>चुनाव:</strong> clinic के अपने मंज़ूर किए pages से retrieval, LoRA नहीं। <strong>जाँच:</strong> बीमारी के लक्षण वाली कोई भी बात सीधे इंसान के पास। <strong>नाप:</strong> बिना staff के निपटी calls, और हर 100 में गलत जवाब।</p></details>
+<details><summary>एक online seller महीने में 3,000 product descriptions हिंदी में, एक ही अंदाज़ में लिखता है। Prompt से अंदाज़ सिर्फ़ क़रीब 70% बार सही आता है।</summary><p><strong>बिगड़ क्या रहा है:</strong> बर्ताव, वह भी भारी मात्रा में। <strong>चुनाव:</strong> मंज़ूर किए गए descriptions पर train किया LoRA, और हर prompt में product की जानकारी। <strong>जाँच:</strong> code size, price और कपड़े को product record से मिलाता है, और इंसान 5% देखता है। <strong>नाप:</strong> हर description को सुधारने में लगे minutes।</p></details>
+<details><summary>एक कंपनी महीने में 5 लाख support messages ताक़तवर API model से छाँटती है। Quality ठीक है, bill नहीं।</summary><p><strong>बिगड़ क्या रहा है:</strong> खर्च। <strong>चुनाव:</strong> छोटा model और LoRA, उन पुराने messages पर train किया हुआ जिनके label इंसानों ने जाँचे हों। <strong>जाँच:</strong> दोनों को साथ-साथ चलाइए, और जहाँ छोटा model पक्का न हो वे messages ताक़तवर model को दीजिए। <strong>नाप:</strong> उतनी ही सटीकता पर हर 1,000 messages का खर्च, servers का खर्च जोड़कर।</p></details>
+<details><summary>Accounts team चाहती है कि AI हर invoice का tax निकाले।</summary><p><strong>बिगड़ क्या रहा है:</strong> यह तय नियम का काम है। <strong>चुनाव:</strong> हिसाब के लिए सीधा code। Scan किए invoice को पढ़ने में AI मदद कर सकता है। <strong>जाँच:</strong> जोड़ मिलना चाहिए, न मिले तो इंसान के पास। <strong>नाप:</strong> बाद में कितने invoices सुधारने पड़े। यहाँ AI का सबसे अच्छा फ़ैसला है कम AI।</p></details>
+<h2>क्या यह करने लायक है?</h2>
+<p>सच्चे numbers डालिए। लोगों का जाँचने में लगा समय मत भूलिए।</p>
+<div class="demo" data-demo="value"></div>
+<p>बचा हुआ समय पैसा तभी बनता है जब कोई उसे किसी और काम में लगाए। पूछिए कि team उन घंटों में क्या करेगी। और अगर अंदाज़ा आधा करते ही project बैठ जाए, तो वह कभी मज़बूत था ही नहीं।</p>
+<h2>पाँच lines में पेश कीजिए</h2>
+<p><code>समस्या: तकलीफ़ किसे है, कितनी बार, और आज क्या खर्च है।</code></p>
+<p><code>बदलाव: काम अब कैसे चलेगा।</code></p>
+<p><code>यही तकनीक क्यों: क्या बिगड़ रहा है, और आसान इलाज काफ़ी क्यों नहीं।</code></p>
+<p><code>सबूत: test, कितने score से आगे निकलना है, और जाँचेगा कौन।</code></p>
+<p><code>फ़ायदा और रुकने का नियम: कितनी बचत की उम्मीद है, और किस नतीजे पर रुक जाएँगे।</code></p>
+<aside class="try"><h2>अब आपकी बारी</h2><p>दुकान, clinic, दफ़्तर या class चलाने वाले किसी एक इंसान से बात कीजिए। बस यह पूछिए: &quot;कौन-सा काम हर हफ़्ते दोहराना पड़ता है और अच्छा नहीं लगता?&quot; जवाब को छहों steps से गुज़ारिए और पाँच lines लिखिए। सही जवाब &quot;AI नहीं चाहिए&quot; निकले, तो वही लिखिए। Interview में यह बहुत दमदार किस्सा है।</p></aside>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="use-cases">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">Manager कहता है, &quot;हमें LoRA चाहिए।&quot; पहले क्या पूछेंगे?</h3>
+<button type="button" class="opt" data-right="0" data-note="घर है या नहीं, यह पता नहीं, और आप परदे चुन रहे हैं।"><span>&quot;कौन-सा rank?&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। तकनीक गड़बड़ी से चुनी जाती है, meeting से नहीं।"><span>&quot;कौन-सा काम बिगड़ रहा है, और कैसे?&quot;</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="GPU बेचने वाला आपको बहुत प्यार करेगा।"><span>&quot;कौन-सा GPU?&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">जवाबों की जानकारी सही है, पर अच्छे prompt के बाद भी 10 में से 3 में format गलत है। मात्रा बहुत ज़्यादा है। क्या बैठेगा?</h3>
+<button type="button" class="opt" data-right="0" data-note="जानकारी तो पहले से सही थी। आप ठीक वाले पैर पर पट्टी बाँध रहे हैं।"><span>Retrieval</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="शायद उनके लिए जो format हाथ से ठीक करते हैं।"><span>बड़ा दफ़्तर</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। यह भारी मात्रा में बर्ताव की समस्या है, और prompt आप पहले आज़मा चुके हैं।"><span>सही format वाले जवाबों पर train किया LoRA</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">Project महीने के 200 घंटे बचाता है, पर जाँचने में 220 घंटे लगते हैं। यह क्या है?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। जाँच का समय गिनिए, हर बार।"><span>घाटा, जब तक जाँचना सस्ता न हो</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="बिजली और सब्र भी लगा है।"><span>कामयाबी, AI जो लगा है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="महीने के 20 घंटे हैं। किसी की शामें हैं उनमें।"><span>मामूली फ़र्क</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="train-lora.html" rel="prev"><small>पिछला</small>अपना पहला LoRA train कीजिए</a><a href="redesign.html" rel="next"><small>अगला</small>पूरा workflow नए सिरे से बनाइए</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"fit":{"name":"आपका काम","ph":"जैसे: customers के reviews का जवाब देना","qs":["जवाब पूरी तरह किसी तय नियम या formula से निकलता है","AI को सारी ज़रूरी जानकारी दी जा सकती है","ख़ुद करने से जल्दी नतीजा जाँचा जा सकता है","गलती सस्ती है और आसानी से सुधर सकती है"],"yes":"हाँ","no":"नहीं","out":{"rule":["सीधा code या spreadsheet लीजिए।","जो नियम कभी नहीं बदलता, उसे अंदाज़ा लगाने वाला model नहीं चाहिए।"],"facts":["पहले जानकारी जुटाइए।","उसके बिना AI ख़ाली जगह को पूरे भरोसे से कहानी से भर देगा।"],"check":["काम अपने पास रखिए। AI से सिर्फ़ ideas और सवाल लीजिए।","जिसे जाँच नहीं सकते, उस पर दस्तख़त भी नहीं कर सकते।"],"draft":["Draft AI बनाए, हर एक को मंज़ूरी आप दें।","जाँचना जल्दी हो जाता है, पर गलती चुभेगी।"],"full":["सौंप दीजिए, और कुछ नमूने जाँचते रहिए।","गलती सस्ती है और दिख जाती है। फिर भी हर हफ़्ते कुछ पढ़िए, क्योंकि सस्ती का मतलब कभी नहीं, यह नहीं होता।"]}},"memory":{"size":"Weights, अरब में","bits":"हर weight के bits","out":"सिर्फ़ weights के लिए चाहिए क़रीब","note":"अरब weights × bits ÷ 8 = GB। 4-bit वाली असली files अक्सर थोड़ी बड़ी होती हैं।"},"lora":{"width":"Table का size (model की चौड़ाई)","rank":"Rank","full":"Full fine-tuning train करता है","lora":"LoRA train करता है","share":"table का","note":"यह weights की एक चौकोर table का हिसाब है। Model में ऐसी बहुत सारी होती हैं।"},"route":{"ask":"बिगड़ क्या रहा है?","opts":[["कोई तय नियम हाथ से लागू हो रहा है","सीधा code","नियम पूरा लिखा जा सकता है, तो उसे code में लिखिए। वह सटीक, सस्ता और जाँचने में आसान है।"],["जवाब में हमारी जानकारी नहीं है, या पुरानी है","Retrieval (RAG)","Model को सही समय पर सही पन्ना चाहिए। Training से आज की जानकारी weights में जम जाएगी।"],["जानकारी सही है, पर अंदाज़, format या label गलत है","उदाहरणों वाला बेहतर prompt, फिर LoRA","बर्ताव दिखाकर सिखाया जा सकता है। अच्छा prompt भी test में fail हो और मात्रा ज़्यादा हो, तो सही उदाहरणों पर LoRA train कीजिए।"],["Quality अच्छी है, पर धीमा या महँगा है","कम text और छोटा model, फिर LoRA","पहले prompt छोटा कीजिए और छोटे models आज़माइए। छोटा model ज़रा-सा चूके, तो LoRA उसे पार करा सकता है।"],["कई systems में कई steps करने पड़ते हैं","Script, या सीमाओं वाला agent","Steps तय हैं तो script। रास्ता बदलता रहता है तो agent, और जो वापस न हो सके उस पर इंसान की मंज़ूरी।"],["पक्का नहीं, बस सबको AI चाहिए","रुकिए, और काम होते हुए देखिए","जो लोग यह काम करते हैं, उनके साथ एक घंटा बैठिए। जिस समस्या का नाम ही न पता हो, उसकी कोई तकनीक नहीं होती।"]]},"value":{"n":"महीने में कितने काम","min":"आज हर काम में minutes","rate":"एक घंटे के काम का खर्च","share":"AI कितना हिस्सा सँभालेगा, % में","check":"AI का हर नतीजा जाँचने में minutes","run":"चलाने का महीने का खर्च","setup":"बनाने का खर्च","today":"आज का खर्च, हर महीने","after":"बाद का खर्च, हर महीने","gain":"हर महीने फ़ायदा","back":"बनाने का खर्च कितने महीनों में निकलेगा","never":"इन numbers पर कभी नहीं","half":"AI उसका आधा ही सँभाले, तो हर महीने फ़ायदा","note":"सारे numbers उदाहरण हैं। हर जगह एक ही currency रखिए।"},"canvas":{"fields":[["result","किसे, कौन-सा नतीजा चाहिए?"],["today","आज कैसे होता है? Steps, समय और गलतियाँ"],["remove","कौन-से steps पूरी तरह हट सकते हैं?"],["ai","AI क्या करेगा, और किस जानकारी से?"],["people","इंसान या सीधे code के पास क्या रहेगा, और क्यों?"],["fail","AI गलत हो या पक्का न हो, तब क्या होगा?"],["proof","जाँचेंगे कैसे, और किस बात पर रुक जाएँगे?"]],"copy":"Sheet copy करें","copied":"Copy हो गई","title":"AI-first workflow sheet"},"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

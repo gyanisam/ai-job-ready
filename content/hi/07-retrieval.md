@@ -1,6 +1,8 @@
 title: उसे सही जानकारी दीजिए (RAG)
 lead: अगर model को आपकी refund policy नहीं पता, तो उससे बड़े model को भी नहीं पता। उसे policy दीजिए।
 
+@shift Model को हमारा business पता होना चाहिए। | अपनी जानकारी साफ़ और ढूँढने लायक रखो, और सही समय पर सही पन्ना दो।
+
 ## बात क्या है
 
 **RAG** यानी retrieval-augmented generation। नाम भारी है, बात हल्की है। यह open-book exam है:

@@ -1,6 +1,8 @@
 title: Evals: prove that it works
 lead: "I tried it and it looked good" is not testing. Evals are how you find out whether your AI works, and whether today's change made it worse.
 
+@shift Build it, show it, and fix what people complain about. | Write down what good looks like first. Then build until the score says so.
+
 ## What an eval is
 
 An **eval** is a set of test questions, each with a known good result, that you run again after every change. It turns "I feel it is better" into "it went from 31 to 38 out of 50".
@@ -52,5 +54,5 @@ Get the score to 6/6 by changing `shop.py`, without touching the test cases. One
 
 ? You use a second model as the judge. What must you do first?
 * Compare its marks with a human's on a sample | Correct. Trust the judge after checking the judge.
-- Nothing, models do not make mistakes | Please reread lesson 2, slowly.
+- Nothing, models do not make mistakes | Please reread lesson {{how-llms-work}}, slowly.
 - Tell it to be nice | Generous marking is how we got here.
