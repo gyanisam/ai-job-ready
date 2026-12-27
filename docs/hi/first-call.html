@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python और पहली API call | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="App और model की बातचीत API से होती है: आप text भेजते हैं, text वापस आता है। पहली call में क़रीब दस lines लगती हैं।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/first-call.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="first-call">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/first-call.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="first-call"><a href="first-call.html" aria-current="page"><span class="n">3</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">4</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">5</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">6</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">7</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">8</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">9</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">10</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">11</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></details></nav>
+<main id="main"><article>
+<h1>Python और पहली API call</h1>
+<p class="lead">App और model की बातचीत API से होती है: आप text भेजते हैं, text वापस आता है। पहली call में क़रीब दस lines लगती हैं।</p>
+<h2>पहले कितनी Python चाहिए</h2>
+<p>पूरी Python नहीं चाहिए। इतने से शुरू कीजिए:</p>
+<ul>
+<li>Variables, strings, lists और dictionaries।</li>
+<li><code>if</code>, <code>for</code> और functions।</li>
+<li>File पढ़ना, और error message को नीचे से ऊपर पढ़ना।</li>
+<li><code>pip</code> से package install करना।</li>
+</ul>
+<p>अगर यह सब नया है, तो एक-दो हफ़्ते <a href="https://docs.python.org/3/tutorial/">Python के official tutorial</a> को दीजिए और फिर लौटिए। यह site कहीं नहीं जा रही।</p>
+<h2>तैयारी</h2>
+<p>हम Google का Gemini API ले रहे हैं, क्योंकि दिसंबर 2026 में जाँचने पर उसके कई models का free tier था। यही बातें OpenAI, Anthropic और बाकी सब पर भी लागू होती हैं।</p>
+<ol>
+<li><a href="https://aistudio.google.com/api-keys">Google AI Studio</a> में एक key बनाइए।</li>
+<li>Library install कीजिए: <code>pip install -U google-genai</code></li>
+<li>Key को environment में रखिए। Mac या Linux पर: <code>export GEMINI_API_KEY=&quot;your-key&quot;</code>। Windows PowerShell में: <code>$env:GEMINI_API_KEY=&quot;your-key&quot;</code></li>
+</ol>
+<p>दो चेतावनियाँ:</p>
+<ul>
+<li><strong>Key को code में कभी मत लिखिए।</strong> जो देखेगा, वह आपका quota खर्च कर सकता है।</li>
+<li><strong>Free tier पर निजी data कभी मत भेजिए।</strong> Google बताता है कि free tier का content उसके products सुधारने में इस्तेमाल होता है।</li>
+</ul>
+<h2>Call कीजिए</h2>
+<figure class="code"><figcaption><span>hello.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/hello.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>from google import genai
+
+client = genai.Client()  # reads GEMINI_API_KEY from your environment
+
+reply = client.interactions.create(
+    model=&quot;gemini-3.5-flash-lite&quot;,
+    input=&quot;Explain what a token is in one short sentence.&quot;,
+)
+print(reply.output_text)</code></pre></figure>
+<p>इसे <code>python hello.py</code> से चलाइए। एक वाक्य दिख गया, तो आपने AI app बना लिया। छोटा और बेकार है, पर शुरुआत सबकी यहीं से होती है।</p>
+<h2>जब न चले</h2>
+<ul>
+<li><strong>API key का error:</strong> इस terminal में variable set नहीं है। दोबारा set कीजिए।</li>
+<li><strong>Error 429:</strong> आप rate limit पार कर गए। रुकिए, फिर थोड़ा धीरे कोशिश कीजिए।</li>
+<li><strong>Model not found:</strong> पुराने models हटते रहते हैं। <a href="https://ai.google.dev/pricing">Model और price की list</a> से मौजूदा नाम लीजिए।</li>
+</ul>
+<aside class="try"><h2>अब आपकी बारी</h2><p><code>input</code> बदलकर वही बात हिंदी में समझाने को कहिए। फिर वही prompt तीन बार चलाइए और जवाब मिलाइए। वे अलग हो सकते हैं, और क्यों, यह आपको lesson 2 से पता है।</p></aside>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="first-call">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">API key कहाँ रखनी चाहिए?</h3>
+<button type="button" class="opt" data-right="0" data-note="चोर comments का बड़ा सम्मान करते हैं।"><span>Code में, साथ में comment &quot;कृपया चोरी न करें&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। Code सबको दिख सकता है, key नहीं।"><span>Environment variable में, code से बाहर</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="Team के साथ पूरे internet को भी मिल जाएगी।"><span>README में, ताकि team को मिल जाए</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">Error 429 आया। मतलब?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। हर बार fail होने पर थोड़ा और रुकिए।"><span>बहुत ज़्यादा requests हो गईं, धीरे होकर दोबारा कोशिश करें</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="उसकी भावनाएँ नहीं हैं। उसका quota है।"><span>Model नाराज़ है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="Laptop नीचे रखिए। पहले message पढ़िए।"><span>Python ख़राब है, सब कुछ दोबारा install करें</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">Customers की list का सार निकालना है। Free tier पर भेज दें?</h3>
+<button type="button" class="opt" data-right="0" data-note="इसी वाक्य से कई वकीलों के घर चलते हैं।"><span>हाँ, बस नाम और phone number ही तो हैं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वह प्यार से हाँ बोलेगा, और उस हाँ का कोई मतलब नहीं।"><span>हाँ, अगर model से कह दें कि भूल जाना</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। निजी जानकारी भेजने से पहले data की शर्तें पढ़िए।"><span>नहीं, free tier का content product सुधारने में लग सकता है</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="how-llms-work.html" rel="prev"><small>पिछला</small>LLM काम कैसे करता है</a><a href="prompting.html" rel="next"><small>अगला</small>ऐसे prompt जो टिकें</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

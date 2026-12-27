@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>उसे सही जानकारी दीजिए (RAG) | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="अगर model को आपकी refund policy नहीं पता, तो उससे बड़े model को भी नहीं पता। उसे policy दीजिए।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/retrieval.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="retrieval">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/retrieval.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="first-call"><a href="first-call.html"><span class="n">3</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">4</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html" aria-current="page"><span class="n">5</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">6</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">7</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">8</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">9</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">10</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">11</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></details></nav>
+<main id="main"><article>
+<h1>उसे सही जानकारी दीजिए (RAG)</h1>
+<p class="lead">अगर model को आपकी refund policy नहीं पता, तो उससे बड़े model को भी नहीं पता। उसे policy दीजिए।</p>
+<h2>बात क्या है</h2>
+<p><strong>RAG</strong> यानी retrieval-augmented generation। नाम भारी है, बात हल्की है। यह open-book exam है:</p>
+<ol>
+<li><strong>Retrieve।</strong> अपने documents में से सवाल से जुड़े हिस्से ढूँढिए।</li>
+<li><strong>Augment।</strong> वे हिस्से prompt में डालिए।</li>
+<li><strong>Generate।</strong> Model से कहिए कि सिर्फ़ उन्हीं हिस्सों से जवाब दे।</li>
+</ol>
+<p>इस तरह दी गई जानकारी पर टिके रहने को <strong>grounding</strong> भी कहते हैं।</p>
+<h2>खोज चलाकर देखिए</h2>
+<p>यह हमारे दुकान वाले bot की खोज है। वह गिनती है कि सवाल और हर policy में कितने शब्द एक जैसे हैं। Policies अंग्रेज़ी में हैं, इसलिए सवाल भी अंग्रेज़ी में लिखिए।</p>
+<div class="demo" data-demo="retrieve"></div>
+<p>&quot;How many days for a refund?&quot; पूछिए, काम करेगा। अब पूछिए &quot;Can I get my money back?&quot; कुछ नहीं मिलेगा, क्योंकि ये शब्द किसी policy में हैं ही नहीं। हिंदी में पूछेंगे तो भी यही होगा।</p>
+<h2>मतलब से खोजना</h2>
+<p>असली systems इसे <strong>embeddings</strong> से सुलझाते हैं। Embedding model text को numbers की list में बदलता है, ताकि मिलते-जुलते मतलब वाले text के numbers भी मिलते-जुलते हों। तब &quot;money back&quot; अपने आप &quot;refund&quot; के पास पहुँचता है। कई models में हिंदी का &quot;पैसे वापस&quot; भी।</p>
+<ul>
+<li><strong>Vector database</strong> इन numbers को रखता है और सबसे पास वाले जल्दी ढूँढता है।</li>
+<li>लंबे documents पहले <strong>chunks</strong> में काटे जाते हैं, ताकि पूरी किताब नहीं, एक paragraph भेजना पड़े।</li>
+<li>कई systems शब्द और मतलब, दोनों से खोजते हैं, क्योंकि product code और नाम हूबहू मिलने चाहिए।</li>
+</ul>
+<h2>Code</h2>
+<figure class="code"><figcaption><span>shop.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/shop.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>import re
+
+POLICIES = {
+    &quot;delivery&quot;: &quot;Delivery takes 3 to 5 working days. Delivery is free above Rs 499.&quot;,
+    &quot;refund&quot;: &quot;A refund is possible within 7 days of delivery if the item is unused.&quot;,
+    &quot;exchange&quot;: &quot;A damaged item can be exchanged for free within 15 days of delivery.&quot;,
+    &quot;payment&quot;: &quot;You can pay by UPI, card or cash on delivery.&quot;,
+    &quot;support&quot;: &quot;Support is open 10 am to 6 pm, Monday to Saturday.&quot;,
+}
+COMMON = set(&quot;a an and are be by can do for have how i if in is it many my of on or the to we what when you your&quot;.split())
+MIN_SCORE = 2
+
+
+def words(text):
+    return set(re.findall(r&quot;[a-z0-9]+&quot;, text.lower())) - COMMON
+
+
+def find_policy(question):
+    &quot;&quot;&quot;Return (name, score) for the policy sharing the most words.&quot;&quot;&quot;
+    asked = words(question)
+    scores = {name: len(asked &amp; words(text)) for name, text in POLICIES.items()}
+    best = max(scores, key=scores.get)
+    return best, scores[best]</code></pre></figure>
+<h2>RAG कहाँ बिगड़ता है</h2>
+<ul>
+<li>खोज ने गलत हिस्सा दिया, तो जवाब भी गलत। Model को दोष देने से पहले खोज जाँचिए।</li>
+<li>Document पुराना है। अब bot पूरे आत्मविश्वास से पिछले साल की policy सुनाएगा।</li>
+<li>जवाब किसी document में है ही नहीं। यही अगला lesson है।</li>
+</ul>
+<aside class="try"><h2>अब आपकी बारी</h2><p><code>shop.py</code> download कीजिए और पाँचों policies की जगह किसी असली दुकान, college या club की पाँच बातें लिखिए। फिर दस सवाल वैसे पूछिए जैसे लोग सच में पूछते हैं। जो सवाल खोज से छूट जाएँ, उन्हें लिख लीजिए।</p></aside>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="retrieval">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">Chatbot बार-बार refund policy गढ़ रहा है। पहला इलाज?</h3>
+<button type="button" class="opt" data-right="0" data-note="बेहतर model और सुंदर भाषा में गढ़ेगा। आपकी policy उसने भी नहीं देखी।"><span>बेहतर model लगाइए</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="अब हर बार एक ही मनगढ़ंत policy मिलेगी। इसे भी तरक़्क़ी कह लीजिए।"><span>Temperature कम कीजिए</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। पहले जानकारी, फिर होशियारी।"><span>उसे असली policy दीजिए और उसी से जवाब देने को कहिए</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">Bot का जवाब गलत है। सबसे पहले क्या जाँचें?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। किताब का गलत पन्ना खुला था, तो paper वहीं हाथ से गया।"><span>खोज ने सही text ढूँढा या नहीं</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="तमीज़ अच्छी चीज़ है, पर debugging नहीं।"><span>Prompt में &quot;please&quot; है या नहीं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="नहीं है। आपकी खोज की दशा ख़राब है।"><span>कहीं शनि की दशा तो नहीं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">Embeddings क्यों इस्तेमाल करें?</h3>
+<button type="button" class="opt" data-right="0" data-note="यह आज तक किसी ने नहीं माँगा।"><span>जवाब लंबा हो जाता है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। &quot;Money back&quot; से &quot;refund&quot; मिल सकता है।"><span>वे सिर्फ़ हूबहू शब्द नहीं, मतलब मिलाते हैं</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="पसंद तो है। फिर वह इसका मतलब भी पूछता है।"><span>Interviewer को यह शब्द पसंद है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="prompting.html" rel="prev"><small>पिछला</small>ऐसे prompt जो टिकें</a><a href="i-dont-know.html" rel="next"><small>अगला</small>उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

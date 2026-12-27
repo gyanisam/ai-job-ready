@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teach it to say &quot;I don't know&quot; | Make me job ready for AI</title>
+<meta name="description" content="A bot that admits it does not know loses one answer. A bot that bluffs loses the customer.">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="hi" href="../hi/i-dont-know.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="en" data-slug="i-dont-know">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top">
+<a class="brand" href="./">Make me job ready for AI</a>
+<a class="lang" href="../hi/i-dont-know.html" lang="hi" hreflang="hi" data-setlang="hi" title="Read this page in Hindi">हिन्दी</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="Lessons"><details open><summary>Lessons</summary><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">What the job really is</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">How an LLM works</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="first-call"><a href="first-call.html"><span class="n">3</span><span class="t">Python and your first API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">4</span><span class="t">Prompts that hold up</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">5</span><span class="t">Give it the facts (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html" aria-current="page"><span class="n">6</span><span class="t">Teach it to say &quot;I don't know&quot;</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">7</span><span class="t">Evals: prove that it works</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">8</span><span class="t">Tools and agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">9</span><span class="t">Safety, privacy and cost</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">10</span><span class="t">Build proof</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">11</span><span class="t">Resume and interview</span></a><span class="m" data-marks="interview"></span></li></ol></details></nav>
+<main id="main"><article>
+<h1>Teach it to say &quot;I don't know&quot;</h1>
+<p class="lead">A bot that admits it does not know loses one answer. A bot that bluffs loses the customer.</p>
+<h2>Why it bluffs</h2>
+<p>A model is built to continue text, so silence does not come naturally. If you do not give it a way out, it will find you an answer. Any answer.</p>
+<h2>Three layers of &quot;I don't know&quot;</h2>
+<ol>
+<li><strong>Before the model.</strong> If the search finds nothing good enough, do not call the model at all. This is cheap and dependable.</li>
+<li><strong>In the prompt.</strong> Tell it exactly what to say when the text does not contain the answer.</li>
+<li><strong>After the model.</strong> Show the source with the answer, so that people can check it, and offer a human when it fails.</li>
+</ol>
+<h2>How strict should it be?</h2>
+<p>The first layer needs a number: how good must a match be before the bot may answer? Move the slider and watch what happens to six real-sounding questions.</p>
+<div class="demo" data-demo="strict"></div>
+<p>At 1 and at 2 the bot gets four out of six. The score is equal, but the mistakes are not:</p>
+<ul>
+<li>At 1 it gives a delivery policy to someone asking about a weekend job. That is a <strong>wrong answer</strong>.</li>
+<li>At 2 it refuses someone who asked a fair question about UPI. That is a <strong>missed answer</strong>.</li>
+</ul>
+<p>For refunds, medicine or money, a missed answer is usually the cheaper mistake. For film suggestions, it hardly matters. Deciding this is part of your job, and no model will decide it for you.</p>
+<h2>The code</h2>
+<figure class="code"><figcaption><span>bot.py</span><button type="button" data-copy hidden>Copy</button><a href="../code/bot.py" download>Download</a></figcaption><pre tabindex="0" lang="en"><code>from google import genai
+
+from shop import MIN_SCORE, POLICIES, find_policy
+
+RULES = &quot;&quot;&quot;You are the support assistant for a small shop.
+Answer only from the policy text you are given.
+If the answer is not in that text, reply exactly: I don't know.
+Use at most two sentences.&quot;&quot;&quot;
+
+
+def answer(question):
+    name, score = find_policy(question)
+    if score &lt; MIN_SCORE:
+        return &quot;I don't know. Let me connect you to a person.&quot;
+
+    client = genai.Client()
+    reply = client.interactions.create(
+        model=&quot;gemini-3.5-flash-lite&quot;,
+        system_instruction=RULES,
+        input=f&quot;Policy text:\n{POLICIES[name]}\n\nCustomer question:\n{question}&quot;,
+    )
+    return reply.output_text
+
+
+if __name__ == &quot;__main__&quot;:
+    print(answer(input(&quot;Ask the shop: &quot;)))</code></pre></figure>
+<aside class="try"><h2>Your turn</h2><p>Pick a bot you have used, such as a bank's or a food app's. Ask it something it cannot know. Does it admit it, bluff, or send you in circles? Write one sentence on what it should have said.</p></aside>
+</article>
+<section class="test"><h2>Test yourself</h2><p>Your marks count the first answer. After that you can try the others.</p>
+<div class="sheet" data-quiz="i-dont-know">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">The search finds nothing relevant. What should the bot do?</h3>
+<button type="button" class="opt" data-right="0" data-note="Congratulations, you have built an uncle at a wedding."><span>Answer anyway, with confidence</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="Correct. It is honest, and the customer still gets help."><span>Say it doesn't know and offer a person</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="Nobody has read past the first line since 2009."><span>Send an apology of 300 words</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">You made the bot stricter. What do you expect?</h3>
+<button type="button" class="opt" data-right="1" data-note="Correct. It is a trade, not a free win."><span>Fewer wrong answers and more missed answers</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="If only. Something always pays for strictness."><span>Fewer mistakes of every kind</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="That is the other end of the slider."><span>A bot that refuses nothing</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">Is writing &quot;never hallucinate&quot; in the prompt enough?</h3>
+<button type="button" class="opt" data-right="0" data-note="So is &quot;no parking&quot;. Look outside."><span>Yes, it is an order</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="The third one is where the magic lives, clearly."><span>Yes, if you add three exclamation marks</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="Correct. Prompts ask. Code enforces."><span>No, it needs checks in the code as well</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>Clear this test</button></div>
+</div></section>
+<nav class="pager"><a href="retrieval.html" rel="prev"><small>Previous</small>Give it the facts (RAG)</a><a href="evals.html" rel="next"><small>Next</small>Evals: prove that it works</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models and job figures were checked in December 2026. They change quickly, so check again before you rely on them.</p><p>Your marks are saved only in this browser.</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"Wrong","s0":"0 out of 3. The page is not angry, just disappointed. Read it again.","s1":"1 out of 3. That is also what guessing gets you.","s2":"2 out of 3. Respectable. Your aunt will still ask about the missing mark.","s3":"3 out of 3. Fine. Very good. Do not let it go to your head.","copied":"Copied","resume":"Continue with lesson"},"demo":{"next":{"stem":"Refund is possible within","unit":"days.","temp":"Temperature","go":"Pick the next token","got":"Picked","note":"Invented starting probabilities. The temperature arithmetic is real."},"retrieve":{"label":"Ask the shop","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"shared words","found":"Text sent to the model","none":"No policy shares a word with this question. A bot without a safety net would now make something up."},"strict":{"label":"Shared words needed before the bot may answer","ok":"Right","bad":"Wrong answer","miss":"Missed answer","refused":"Says it doesn't know","answered":"Answers from","sum":"{r} right, {w} wrong, {m} missed"},"cost":{"q":"Questions per day","i":"Input tokens per question","o":"Output tokens per question","pi":"Price per million input tokens","po":"Price per million output tokens","out":"Cost for 30 days","note":"The prices above are examples, not a quote. The result is in the same currency as your prices."}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

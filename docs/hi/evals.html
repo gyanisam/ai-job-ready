@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evals: साबित कीजिए कि यह चलता है | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="&quot;मैंने चलाकर देखा, ठीक लगा&quot; testing नहीं है। Evals से पता चलता है कि आपका AI सच में चलता है या नहीं, और आज के बदलाव ने उसे बिगाड़ा तो नहीं।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/evals.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="evals">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/evals.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="first-call"><a href="first-call.html"><span class="n">3</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">4</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">5</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">6</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html" aria-current="page"><span class="n">7</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">8</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">9</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">10</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">11</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></details></nav>
+<main id="main"><article>
+<h1>Evals: साबित कीजिए कि यह चलता है</h1>
+<p class="lead">&quot;मैंने चलाकर देखा, ठीक लगा&quot; testing नहीं है। Evals से पता चलता है कि आपका AI सच में चलता है या नहीं, और आज के बदलाव ने उसे बिगाड़ा तो नहीं।</p>
+<h2>Eval क्या है</h2>
+<p><strong>Eval</strong> यानी जाँच के सवालों का set, जिनके सही नतीजे पहले से पता हैं, और जिसे हर बदलाव के बाद फिर चलाया जाता है। तब &quot;लगता है बेहतर हुआ&quot; की जगह आप कह सकते हैं &quot;50 में से 31 था, अब 38 है&quot;।</p>
+<p>तीन चीज़ें चाहिए:</p>
+<ul>
+<li><strong>सवाल।</strong> असली सवाल, जिनमें बदतमीज़, अधूरे और नामुमकिन वाले भी हों।</li>
+<li><strong>जाँच।</strong> एक नियम जो pass या fail तय करे।</li>
+<li><strong>आदत।</strong> हर बदलाव के बाद चलाइए, सिर्फ़ demo से एक रात पहले नहीं।</li>
+</ul>
+<h2>सबसे सस्ती जाँच चुनिए जो काम कर दे</h2>
+<ul>
+<li><strong>Code से जाँच।</strong> सही policy चुनी? JSON सही है? यह तेज़, मुफ़्त और पक्की है।</li>
+<li><strong>इंसान से जाँच।</strong> कोई पढ़कर number देता है। धीमी है, पर पैमाना यही तय करती है।</li>
+<li><strong>LLM से जाँच।</strong> दूसरा model आपके नियमों से number देता है। हज़ारों जवाब जाँच सकता है, पर पहले उसके numbers इंसान से मिलाइए, क्योंकि judge भी गलत हो सकता है।</li>
+</ul>
+<h2>हर हिस्से को अलग जाँचिए</h2>
+<p>RAG bot के लिए एक नहीं, दो सवाल पूछिए:</p>
+<ol>
+<li>क्या खोज ने सही text ढूँढा?</li>
+<li>क्या जवाब उसी text पर टिका रहा?</li>
+</ol>
+<p>सिर्फ़ आख़िरी जवाब जाँचेंगे, तो पता चलेगा कि कुछ टूटा है, यह नहीं कि कहाँ।</p>
+<h2>हमारे bot का report card</h2>
+<p>यह file खोज और टालने की जाँच करती है। इसे API key नहीं चाहिए, तो अभी चला लीजिए। इसे <code>shop.py</code> वाले folder में ही रखिए।</p>
+<figure class="code"><figcaption><span>evals.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/evals.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>from shop import MIN_SCORE, find_policy
+
+# (question, the policy that answers it, or None if the bot should refuse)
+CASES = [
+    (&quot;How many days do I have for a refund?&quot;, &quot;refund&quot;),
+    (&quot;Is UPI ok?&quot;, &quot;payment&quot;),
+    (&quot;When is support open?&quot;, &quot;support&quot;),
+    (&quot;Do you sell laptops?&quot;, None),
+    (&quot;Do you offer weekend jobs, two days a week?&quot;, None),
+    (&quot;Can I get my money back?&quot;, &quot;refund&quot;),
+]
+
+passed = 0
+for question, expected in CASES:
+    name, score = find_policy(question)
+    got = name if score &gt;= MIN_SCORE else None
+    passed += got == expected
+    print(&quot;PASS&quot; if got == expected else &quot;FAIL&quot;, &quot;|&quot;, question, &quot;| got:&quot;, got)
+
+print(f&quot;{passed}/{len(CASES)} passed&quot;)</code></pre></figure>
+<p>यह <code>4/6 passed</code> दिखाएगा, और यही होना चाहिए। दो सवाल fail हैं, &quot;Is UPI ok?&quot; और &quot;Can I get my money back?&quot;, और दोनों बताते हैं कि क्या सुधारना है।</p>
+<p>जिस test में हमेशा 100% आए, वह आम तौर पर बहुत आसान होता है। 20 से 50 सवालों से शुरू कीजिए, और जब भी किसी असली user को दिक़्क़त आए, एक सवाल जोड़ दीजिए।</p>
+<aside class="try"><h2>अब आपकी बारी</h2><p>सिर्फ़ <code>shop.py</code> बदलकर score 6/6 कीजिए, test के सवाल मत छेड़िए। एक इशारा: एक ही चीज़ के लिए customer का शब्द और दुकान का शब्द, दोनों policy में लिखे जा सकते हैं। फिर दो नए सवाल जोड़िए जो उसे दोबारा fail कर दें।</p></aside>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="evals">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">आपने prompt बदला और जवाब &quot;बेहतर लग रहे हैं&quot;। अब?</h3>
+<button type="button" class="opt" data-right="0" data-note="उतना ही, जितना राशिफल मौसम का हाल है।"><span>Live कर दें, feeling भी data है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। वही सवाल, पहले और बाद में।"><span>वही test set चलाकर scores मिलाएँ</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वह हाँ कहेगा। वह हमेशा हाँ कहता है।"><span>Model से पूछें कि सुधार हुआ या नहीं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">Test set में कौन-से सवाल होने चाहिए?</h3>
+<button type="button" class="opt" data-right="0" data-note="यह test नहीं, birthday party है।"><span>सिर्फ़ वे जो अभी सही आते हैं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="आपके users ने script नहीं पढ़ी है।"><span>सिर्फ़ आपके demo वाले</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। ठीक जगह पर मना करना भी pass है।"><span>असली सवाल, और वे भी जिन्हें टालना चाहिए</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">दूसरा model judge है। पहले क्या करना ज़रूरी है?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। Judge पर भरोसा, judge को जाँचने के बाद।"><span>कुछ जवाबों पर उसके numbers इंसान से मिलाना</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="Lesson 2 दोबारा पढ़िए, आराम से।"><span>कुछ नहीं, model गलती नहीं करता</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="नरम जाँच ने ही यहाँ तक पहुँचाया है।"><span>उससे कहना कि नरमी से जाँचे</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="i-dont-know.html" rel="prev"><small>पिछला</small>उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</a><a href="agents.html" rel="next"><small>अगला</small>Tools और agents</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

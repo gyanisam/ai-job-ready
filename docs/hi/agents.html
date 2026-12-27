@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools और agents | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="Chatbot बातें करता है। Agent काम भी कर सकता है, जैसे order ढूँढना। इसीलिए agent काम का है, और इसीलिए उसे लगाम चाहिए।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/agents.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="agents">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/agents.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="first-call"><a href="first-call.html"><span class="n">3</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">4</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">5</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">6</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">7</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html" aria-current="page"><span class="n">8</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">9</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">10</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">11</span><span class="t">Resume और interview</span></a><span class="m" data-marks="interview"></span></li></ol></details></nav>
+<main id="main"><article>
+<h1>Tools और agents</h1>
+<p class="lead">Chatbot बातें करता है। Agent काम भी कर सकता है, जैसे order ढूँढना। इसीलिए agent काम का है, और इसीलिए उसे लगाम चाहिए।</p>
+<h2>Tools</h2>
+<p>Model आपका database नहीं खोल सकता। पर आप उसे किसी <strong>tool</strong> के बारे में बता सकते हैं, यानी आपके code का एक function। फिर model जवाब में कहता है, &quot;order_status को A101 के साथ चलाओ&quot;।</p>
+<p>चलाना है या नहीं, यह आपका code तय करता है। Model सिर्फ़ माँगता है। यह वाक्य याद रखिए, interview में काम आएगा।</p>
+<h2>एक tool से agent तक</h2>
+<p><strong>Agent</strong> यानी ऐसा model जो loop में tools इस्तेमाल करता है:</p>
+<ol>
+<li>Model लक्ष्य पढ़ता है और tool माँगता है।</li>
+<li>आपका code tool चलाकर नतीजा वापस भेजता है।</li>
+<li>Model दूसरा tool माँगता है, या आख़िरी जवाब देता है।</li>
+</ol>
+<figure class="code"><figcaption><span>agent.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/agent.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>from google import genai
+
+MODEL = &quot;gemini-3.5-flash-lite&quot;
+ORDERS = {&quot;A101&quot;: &quot;Out for delivery&quot;, &quot;A102&quot;: &quot;Delivered on Monday&quot;}
+
+
+def order_status(order_id):
+    return ORDERS.get(order_id, &quot;No order with that number&quot;)
+
+
+TOOL = {
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;order_status&quot;,
+    &quot;description&quot;: &quot;Look up the delivery status of one order.&quot;,
+    &quot;parameters&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {&quot;order_id&quot;: {&quot;type&quot;: &quot;string&quot;}},
+        &quot;required&quot;: [&quot;order_id&quot;],
+    },
+}
+
+client = genai.Client()
+turn = client.interactions.create(
+    model=MODEL, tools=[TOOL], input=&quot;Where is my order A101?&quot;
+)
+
+for _ in range(3):  # never let an agent loop forever
+    calls = [step for step in turn.steps if step.type == &quot;function_call&quot;]
+    if not calls:
+        break
+    results = [
+        {
+            &quot;type&quot;: &quot;function_result&quot;,
+            &quot;name&quot;: call.name,
+            &quot;call_id&quot;: call.id,
+            &quot;result&quot;: order_status(**call.arguments),
+        }
+        for call in calls
+    ]
+    turn = client.interactions.create(
+        model=MODEL, tools=[TOOL], previous_interaction_id=turn.id, input=results
+    )
+
+print(turn.output_text)</code></pre></figure>
+<p><code>range(3)</code> पर ध्यान दीजिए। सीमा न हो, तो उलझा हुआ agent आपके पैसों से गोल-गोल घूमता रहेगा।</p>
+<h2>MCP, एक मिनट में</h2>
+<p><strong>MCP</strong> यानी Model Context Protocol, AI apps को tools और data से जोड़ने का साझा standard है। Connector एक बार लिखिए, और MCP समझने वाले अलग-अलग apps उसे इस्तेमाल कर सकते हैं। दिसंबर 2026 में agent वाली 1,590 नौकरियों की एक सूची में 23% ने इसका नाम लिया, इसलिए इतना ज़रूर जानिए कि यह किस काम का है।</p>
+<h2>Agent कब न बनाएँ</h2>
+<ul>
+<li><strong>Steps कभी नहीं बदलते।</strong> सीधा code लिखिए। वह सस्ता, तेज़ और जाँचने में आसान है।</li>
+<li><strong>गलती वापस नहीं हो सकती।</strong> Payment, delete और customer को message से पहले इंसान की मंज़ूरी लीजिए।</li>
+<li><strong>आप बता नहीं सकते कि सफलता कैसी दिखेगी।</strong> फिर आप उसे जाँच भी नहीं सकते।</li>
+</ul>
+<p>Agent कोई script से ऊँची पदवी नहीं है। कई अच्छे &quot;AI agents&quot; असल में तीन <code>if</code> और एक model call हैं।</p>
+<aside class="try"><h2>अब आपकी बारी</h2><p><code>agent.py</code> में दूसरा tool जोड़िए जो दुकान का समय बताए। फिर ऐसा सवाल पूछिए जिसमें दोनों tools लगें। हर tool call को print कीजिए, ताकि दिखे कि model ने क्या माँगा।</p></aside>
+<h2>स्रोत</h2>
+<ul>
+<li><a href="https://www.getreadyforagents.com/jobs/skills/">Agentic AI Jobs Index, 21 दिसंबर 2026 (अंग्रेज़ी)</a></li>
+</ul>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="agents">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0"><code>order_status</code> जैसे tool को असल में कौन चलाता है?</h3>
+<button type="button" class="opt" data-right="0" data-note="दिमाग़ है नहीं, और आपके database का password भी उसके पास नहीं।"><span>Model, अपने दिमाग़ में</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। इसी बीच की जगह में आप अपनी जाँच लगाते हैं।"><span>आपका code, जब model माँगता है</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वह इंतज़ार कर रहा है, इतना काफ़ी है।"><span>Customer</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">Agent refund दे सकता है। आप क्या जोड़ेंगे?</h3>
+<button type="button" class="opt" data-right="0" data-note="Finance team को बड़ी शांति मिलेगी।"><span>एक मुस्कुराता emoji</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="Creative refund। हिम्मत की दाद देनी पड़ेगी।"><span>ज़्यादा temperature, creativity के लिए</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। जितना बड़ा नुकसान हो सकता है, लगाम उतनी छोटी।"><span>सीमा, log और बड़ी रकम पर इंसान की मंज़ूरी</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">काम में हर बार वही तीन steps हैं। क्या बनाएँ?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। Boring होना यहाँ ख़ूबी है।"><span>सीधी script, जिसमें model call सिर्फ़ ज़रूरत की जगह हो</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="आपने दफ़्तर का आविष्कार कर दिया। फिर से।"><span>पाँच agents जो आपस में meeting करें</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="लगेगा। &quot;खर्च 90% घटाया&quot; भी अच्छा लगता है।"><span>Agent, LinkedIn पर अच्छा लगेगा</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="evals.html" rel="prev"><small>पिछला</small>Evals: साबित कीजिए कि यह चलता है</a><a href="safety-cost.html" rel="next"><small>अगला</small>सुरक्षा, privacy और खर्च</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
