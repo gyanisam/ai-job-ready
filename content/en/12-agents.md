@@ -25,6 +25,16 @@ Notice `range(3)`. Without a limit, a confused agent can go round in circles wit
 
 **MCP**, the Model Context Protocol, is a shared standard for connecting AI apps to tools and data. Write a connector once, and different apps that support MCP can use it. An index of 1,590 agent roles in December 2026 found it in 23% of them, so know what it is for.
 
+This is a whole MCP server:
+
+@code mcp_server.py
+
+Install it with `pip install "mcp>=2"`. Older tutorials use the name `FastMCP`, which version 2 renamed. You do not chat with this file. An app that supports MCP starts it, and then sees `order_status` as one of its tools. Add only servers that you trust, because they run with your access.
+
+## Do I need LangChain?
+
+Not to start. Frameworks such as LangChain and LangGraph save time when a project has many steps, but they also hide what is happening. Build the loop above by hand once. Then learn the framework that your job ads mention, and you will know what it does for you.
+
 ## When not to build an agent
 
 - **The steps never change.** Write normal code. It is cheaper, faster and easier to test.

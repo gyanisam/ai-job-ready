@@ -55,14 +55,7 @@ A script if the steps are fixed. An agent if the path depends on what it finds a
 Use a real one from your project. Say what you believed, what the evals or a user showed you, and what you do differently now. "I am a perfectionist" is not an answer. It is a yawn.
 @end
 
-## A simple search routine
-
-1. Choose 10 suitable jobs a week, not 100 random ones.
-2. For each one, change the top third of your resume to match the ad.
-3. Write to someone on the team with one useful sentence and your project link.
-4. After each interview, write down the questions you fumbled. Those are next week's lessons.
-
-Look at nearby titles too: support engineer, automation developer, data analyst or QA for an AI product. Many people enter through the side door, and it leads into the same building.
+The search itself, LinkedIn, fake jobs and salary are in lesson {{job-hunt}}. If a design round is planned, read lesson {{design-round}} as well.
 
 @try
 Record yourself explaining your project in 90 seconds. Listen to it once. It will hurt. Then record it again.

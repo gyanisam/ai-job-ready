@@ -393,6 +393,25 @@ const demos = {
     draw();
   },
 
+  score(root, t) {
+    let saved = [];
+    try { saved = JSON.parse(store.get("score")) || []; } catch { /* start empty */ }
+    const out = el("p", { className: "say" });
+    out.setAttribute("aria-live", "polite");
+    const draw = () => {
+      const got = t.items.filter((_, i) => saved[i]).length;
+      const step = got === t.items.length ? 4 : Math.min(3, Math.floor(got / 3));
+      out.replaceChildren(`${t.out}: `, el("b", { textContent: `${got}/${t.items.length}` }), ` ${t.notes[step]}`);
+    };
+    const rows = t.items.map((text, i) => {
+      const box = el("input", { type: "checkbox", checked: Boolean(saved[i]) });
+      box.addEventListener("change", () => { saved[i] = box.checked; store.set("score", JSON.stringify(saved)); draw(); });
+      return el("li", {}, el("label", { className: "tick-row" }, box, el("span", { textContent: text })));
+    });
+    root.append(el("ul", {}, ...rows), out, el("small", { textContent: t.note }));
+    draw();
+  },
+
   retrieve(root, t) {
     const input = el("input", { type: "text", id: "ask", value: t.value, lang: "en", autocomplete: "off" });
     const list = el("ul");

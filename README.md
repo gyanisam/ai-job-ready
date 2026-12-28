@@ -1,8 +1,9 @@
 # Make me job ready for AI
 
-A free applied AI course in English and Hindi. Twenty-four lessons on AI-first thinking, prompting every major model, building, LoRA, business use cases, running a one-person company, and getting hired, with working Python code and a quiz that roasts wrong answers.
+A free applied AI course in English and Hindi. Thirty-two lessons on AI-first thinking, prompting every major model, building and launching a bot, law and bias, LoRA, automation, business use cases, running a one-person company, a capstone project and getting hired, with working Python code and a quiz that roasts wrong answers. Plus a 12-week plan and a glossary.
 
 - `content/en` and `content/hi`: the lessons. Edit these.
+- `pages/en` and `pages/hi`: the study plan and the glossary.
 - `docs/`: the finished site that GitHub Pages serves.
 - `docs/code`: the Python files that the lessons show.
 
@@ -16,4 +17,4 @@ To publish: Settings, Pages, Deploy from a branch, `main`, `/docs`. Pages from a
 
 Fonts: Mukta and Kalam, under the SIL Open Font License (see `docs/assets/fonts`).
 
-Lesson text can use `{{slug}}` for another lesson's number, `@shift old | new`, `@demo name`, `@code file`, `@uses`, `@try`, and `@card`.
+Lesson text can use `{{slug}}` for another lesson's number, `@shift old | new`, `@demo name`, `@code file`, `@uses`, `@try`, `@card`, and `@term word | meaning | slug`.

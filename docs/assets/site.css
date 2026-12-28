@@ -203,3 +203,10 @@ article details>p{padding-bottom:1rem}
 .demo pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--page);border:1px solid var(--line);border-radius:5px}
 .demo .tries button[aria-pressed=true]{background:var(--ink);color:var(--page)}
 .demo .bad span{display:block}
+.demo .tick-row{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;font-weight:400;cursor:pointer}
+.tick-row input{flex:none;width:1.35rem;height:1.35rem;margin:.1rem 0 0;accent-color:var(--ink)}
+.needs ul+h2{margin-top:2rem}
+.extras{margin-top:1.25rem}
+.extras h2{font-size:1.1rem}
+.extras ul{list-style:none;padding:0}
+.extras a{display:block;padding:.5rem 0}

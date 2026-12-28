@@ -33,6 +33,12 @@ Real systems fix that with **embeddings**. An embedding model turns text into a 
 
 @code shop.py
 
+And here is the version that searches by meaning:
+
+@code search.py
+
+It prints a score for each question. The best match always has some score, even for laptops that the shop does not sell. So look at the scores of your own test questions, and choose the limit from them, not from a blog.
+
 ## Where RAG goes wrong
 
 - The search brings back the wrong part, so the answer is wrong too. Check the search before you blame the model.

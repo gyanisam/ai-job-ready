@@ -9,9 +9,9 @@ const UI = {
     site: "Make me job ready for AI",
     other: "हिन्दी", otherLang: "hi", otherLabel: "Read this page in Hindi",
     description: "A free, beginner-friendly course in applied AI, in English and Hindi, with working code and a quiz that marks you honestly.",
-    intro: "Learn to think AI-first, build and test a real support bot, learn to prompt every major model, understand LoRA, and turn all of it into a job or a one-person business. In English and Hindi.",
+    intro: "Learn to think AI-first, build a real support bot and put it online, learn to prompt every major model, understand LoRA, and turn all of it into a job or a one-person business. In English and Hindi.",
     start: "Start lesson 1", resume: "Continue with lesson",
-    old: "Old habit", first: "AI-first", parts: ["Change how you think", "Build and test the bot", "Models and LoRA", "Turn it into value"],
+    old: "Old habit", first: "AI-first", parts: ["Change how you think", "Build it, test it, launch it", "Models and LoRA", "Turn it into value"],
     hero: { ask: "Your team spends 3 hours a day answering the same customer emails. What is the AI-first move?", options: [
       { text: "Use AI to make the replies sound nicer", note: "Still 3 hours, now with better adjectives. That is AI as lipstick." },
       { text: "Replace the whole team with a bot by Friday", note: "On Monday the bot will promise someone a free fridge. Who will notice?" },
@@ -24,16 +24,16 @@ const UI = {
     clear: "Clear this test", tryIt: "Your turn", use: "Business use", copy: "Copy", copied: "Copied", download: "Download",
     prev: "Previous", next: "Next", lessons: "Lessons", skip: "Skip to the lesson",
     footer: "Prices, models and job figures were checked in December 2026. They change quickly, so check again before you rely on them.",
-    saved: "Your marks are saved only in this browser.",
+    saved: "Your marks are saved only in this browser.", extras: "Keep these open",
     js: { wrong: "Wrong", s0: "0 out of 3. The page is not angry, just disappointed. Read it again.", s1: "1 out of 3. That is also what guessing gets you.", s2: "2 out of 3. Respectable. Your aunt will still ask about the missing mark.", s3: "3 out of 3. Fine. Very good. Do not let it go to your head." },
   },
   hi: {
     site: "मुझे AI की नौकरी के लिए तैयार करो",
     other: "English", otherLang: "en", otherLabel: "यह page अंग्रेज़ी में पढ़ें",
     description: "Applied AI का मुफ़्त course, हिंदी और अंग्रेज़ी में, चलने वाले code और ईमानदारी से number देने वाले quiz के साथ।",
-    intro: "AI-first सोचना सीखिए, एक असली support bot बनाकर जाँचिए, हर बड़े model को prompt करना सीखिए, LoRA को समझिए, और इस सब को नौकरी या एक इंसान के business में बदलिए। हिंदी और अंग्रेज़ी में।",
+    intro: "AI-first सोचना सीखिए, एक असली support bot बनाकर online डालिए, हर बड़े model को prompt करना सीखिए, LoRA को समझिए, और इस सब को नौकरी या एक इंसान के business में बदलिए। हिंदी और अंग्रेज़ी में।",
     start: "Lesson 1 शुरू करें", resume: "यहाँ से आगे बढ़ें: lesson",
-    old: "पुरानी आदत", first: "AI-first", parts: ["सोच बदलिए", "Bot बनाइए और जाँचिए", "Models और LoRA", "इसे फ़ायदे में बदलिए"],
+    old: "पुरानी आदत", first: "AI-first", parts: ["सोच बदलिए", "बनाइए, जाँचिए, online डालिए", "Models और LoRA", "इसे फ़ायदे में बदलिए"],
     hero: { ask: "आपकी team रोज़ 3 घंटे customers के एक जैसे emails का जवाब देती है। AI-first क़दम क्या है?", options: [
       { text: "AI से जवाबों की भाषा सुंदर करवाना", note: "घंटे अब भी 3, बस विशेषण बेहतर। यह AI नहीं, lipstick है।" },
       { text: "शुक्रवार तक पूरी team की जगह bot लगा देना", note: "सोमवार को bot किसी को मुफ़्त fridge का वादा कर देगा। पकड़ेगा कौन?" },
@@ -46,7 +46,7 @@ const UI = {
     clear: "यह test मिटाएँ", tryIt: "अब आपकी बारी", use: "Business में इस्तेमाल", copy: "Copy करें", copied: "Copy हो गया", download: "Download करें",
     prev: "पिछला", next: "अगला", lessons: "सभी lessons", skip: "सीधे lesson पर जाएँ",
     footer: "Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।",
-    saved: "आपके अंक सिर्फ़ इसी browser में save होते हैं।",
+    saved: "आपके अंक सिर्फ़ इसी browser में save होते हैं।", extras: "इन्हें पास रखिए",
     js: { wrong: "गलत", s0: "3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।", s1: "3 में से 1। इतने तो तुक्के से भी आ जाते हैं।", s2: "3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।", s3: "3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।" },
   },
 };
@@ -58,6 +58,7 @@ const DEMO = {
       start: { role: "You are the support assistant for a small shop.", task: "Reply to this customer: The cup arrived broken. What now?", facts: "A damaged item can be exchanged for free within 15 days of delivery.", limits: "Use only the facts given. If they do not cover it, say that a person will call back.", format: "At most two short sentences.", example: "Customer: Do you repair phones?\nReply: Our policies do not cover repairs. A person will call you back." },
       why: { claude: "Tags around each part, long material first, the task last.", gpt: "Headings in the developer message: identity, instructions, examples, then context. The task goes in the user message.", gemini: "Role, limits and format first. Then the facts, and the question at the very end.", open: "Plain messages. The model's own chat template adds the hidden markers." },
       missing: "Still empty", costs: { role: "the model will guess who it is", task: "the model will guess what you want", facts: "the model will invent them", limits: "it will not know when to stop", format: "you will get whatever shape it likes", example: "it has never seen what good looks like" }, above: "Based on the information above:", copy: "Copy the prompt", copied: "Copied" },
+    score: { items: ["I talked to people who have this problem", "I have 30 real questions with correct answers", "At least 8 of them should be refused, and are", "I know my score before and after each big change", "Every answer shows its source", "It is online, with a notice and a limit", "I have read 50 real questions from strangers", "Someone else can run it from the README", "I can name three things that it still gets wrong", "I can explain every line, also the ones that AI wrote"], out: "Your marks", notes: ["A dream with a folder name.", "A start. The folder now has files in it.", "It works on your laptop, and in your heart.", "Close. The missing ones are exactly what they will ask about.", "Ready to show. Go and send the link."], note: "Saved only in this browser." },
     solo: { clients: "Customers", price: "Price per customer, per month", hours: "Hours of work per customer, per month", other: "Hours for selling, support and admin, per month", tools: "Tools and other costs, per month", left: "Left before tax", perHour: "Left per hour worked", total: "Hours worked in the month", lose: "Left if your biggest customer leaves", busy: "That is more than 180 hours. You have hired yourself twice.", note: "All numbers are examples, not a forecast. Customers are counted as equal. Use one currency everywhere." },
     mock: { go: "Ask me a question", again: "Next question", show: "Show the answer", label: "Question for you" },
     fit: { name: "Your task", ph: "For example: reply to customer reviews", qs: ["A fixed rule or formula fully decides the answer", "I can give the AI all the facts it needs", "I can check the result faster than doing it myself", "A mistake is cheap and easy to undo"], yes: "Yes", no: "No",
@@ -78,6 +79,7 @@ const DEMO = {
       start: { role: "आप एक छोटी दुकान के support assistant हैं।", task: "इस customer को जवाब दीजिए: Cup टूटा हुआ आया है। अब क्या करें?", facts: "टूटा या ख़राब सामान delivery के 15 दिन के अंदर मुफ़्त बदला जा सकता है।", limits: "सिर्फ़ दी गई जानकारी इस्तेमाल कीजिए। उसमें बात न हो, तो कहिए कि हमारी team call करेगी।", format: "ज़्यादा से ज़्यादा दो छोटे वाक्य।", example: "Customer: क्या आप phone ठीक करते हैं?\nजवाब: हमारी policy में repair शामिल नहीं है। हमारी team आपको call करेगी।" },
       why: { claude: "हर हिस्सा tags में, लंबी सामग्री पहले, काम सबसे आख़िर में।", gpt: "Developer message में headings: पहचान, निर्देश, उदाहरण, फिर संदर्भ। काम user message में जाता है।", gemini: "भूमिका, सीमाएँ और format पहले। फिर जानकारी, और सवाल सबसे आख़िर में।", open: "सीधे-सादे messages। छिपे हुए निशान model का अपना chat template लगाता है।" },
       missing: "अभी ख़ाली है", costs: { role: "model अंदाज़ा लगाएगा कि वह कौन है", task: "model अंदाज़ा लगाएगा कि आपको क्या चाहिए", facts: "model इसे गढ़ लेगा", limits: "उसे पता नहीं होगा कि कहाँ रुकना है", format: "जैसा उसका मन, वैसा जवाब", example: "उसने देखा ही नहीं कि अच्छा जवाब कैसा होता है" }, above: "ऊपर दी गई जानकारी के आधार पर:", copy: "Prompt copy करें", copied: "Copy हो गया" },
+    score: { items: ["जिन लोगों की यह समस्या है, उनसे बात हो चुकी है", "सही जवाबों के साथ 30 असली सवाल तैयार हैं", "उनमें कम से कम 8 टालने वाले हैं, और bot उन्हें टालता है", "हर बड़े बदलाव से पहले और बाद का score पता है", "हर जवाब के साथ स्रोत दिखता है", "Online है, सूचना और सीमा के साथ", "अजनबियों के 50 असली सवाल पढ़े जा चुके हैं", "कोई और इसे README पढ़कर चला सकता है", "यह अब भी जो तीन चीज़ें गलत करता है, वे पता हैं", "हर line समझाई जा सकती है, AI की लिखी हुई भी"], out: "आपके अंक", notes: ["एक सपना, जिसका folder बन चुका है।", "शुरुआत हुई। अब folder में files भी हैं।", "आपके laptop पर चलता है, और आपके दिल में।", "बस थोड़ा और। जो छूटा है, interview में वही पूछेंगे।", "दिखाने को तैयार। जाइए, link भेजिए।"], note: "सिर्फ़ इसी browser में save होता है।" },
     solo: { clients: "Customers", price: "हर customer से महीने की क़ीमत", hours: "हर customer पर महीने में काम के घंटे", other: "Sales, support और दफ़्तरी काम के घंटे, महीने में", tools: "Tools और बाकी खर्च, महीने में", left: "Tax से पहले बचा", perHour: "काम के हर घंटे पर बचा", total: "महीने में काम के घंटे", lose: "सबसे बड़ा customer चला जाए, तो बचेगा", busy: "यह 180 घंटे से ज़्यादा है। आपने ख़ुद को दो बार नौकरी पर रख लिया है।", note: "सारे numbers उदाहरण हैं, अनुमान नहीं। सभी customers बराबर माने गए हैं। हर जगह एक ही currency रखिए।" },
     mock: { go: "मुझसे सवाल पूछो", again: "अगला सवाल", show: "जवाब दिखाओ", label: "आपके लिए सवाल" },
     fit: { name: "आपका काम", ph: "जैसे: customers के reviews का जवाब देना", qs: ["जवाब पूरी तरह किसी तय नियम या formula से निकलता है", "AI को सारी ज़रूरी जानकारी दी जा सकती है", "ख़ुद करने से जल्दी नतीजा जाँचा जा सकता है", "गलती सस्ती है और आसानी से सुधर सकती है"], yes: "हाँ", no: "नहीं",
@@ -108,6 +110,12 @@ const USES = {
     "train.jsonl": "Your approved past work, such as replies that staff have checked. This is what the business really owns.",
     "train_lora.py": "One fixed style or label set at high volume, on a small model you control. Measure edits per 100 results.",
     "compare_lora.py": "The proof for the person who pays: the same questions, before and after training.",
+    "search.py": "Customers find the right page in their own words. Measure searches that end without an answer.",
+    "mcp_server.py": "Connect one company system to several AI apps, once. Measure the connectors that you no longer write twice.",
+    "chat.py": "Longer conversations that stay quick and affordable. Measure tokens per question and seconds until the first word.",
+    "look.py": "Bills, receipts and forms into a table. Measure corrections per 100 documents.",
+    "app.py": "A page that staff or customers can really open. Nothing earns money on your laptop.",
+    "watch.py": "See trouble before customers complain. Measure refusals, errors and waiting time every week.",
     "use_case.py": "Decide what to build, and what not to. Measure money saved after checking time.",
   },
   hi: {
@@ -122,6 +130,12 @@ const USES = {
     "train.jsonl": "आपका मंज़ूर किया हुआ पुराना काम, जैसे staff के जाँचे हुए जवाब। Business की असली पूँजी यही है।",
     "train_lora.py": "एक तय अंदाज़ या label, भारी मात्रा में, अपने छोटे model पर। नापिए कि हर 100 नतीजों में कितने सुधारने पड़े।",
     "compare_lora.py": "पैसे देने वाले के लिए सबूत: वही सवाल, training से पहले और बाद।",
+    "search.py": "Customer अपने शब्दों में पूछे, और सही page मिले। नापिए कि कितनी खोजें बिना जवाब के ख़त्म हुईं।",
+    "mcp_server.py": "Company के एक system को कई AI apps से एक ही बार में जोड़ना। नापिए कि कितने connectors दो बार लिखने से बचे।",
+    "chat.py": "लंबी बातचीत, जो तेज़ और सस्ती रहे। नापिए कि हर सवाल में कितने tokens लगे और पहला शब्द कितने seconds में आया।",
+    "look.py": "Bills, रसीदें और forms सीधे table में। नापिए कि हर 100 documents में कितने सुधार करने पड़े।",
+    "app.py": "ऐसा page जिसे staff या customers सच में खोल सकें। Laptop पर पड़ी चीज़ से कमाई नहीं होती।",
+    "watch.py": "Customers की शिकायत से पहले गड़बड़ दिखे। हर हफ़्ते टाले हुए जवाब, errors और इंतज़ार नापिए।",
     "use_case.py": "तय कीजिए कि क्या बनाना है और क्या नहीं। नापिए कि जाँच का समय घटाकर कितना पैसा बचा।",
   },
 };
@@ -183,6 +197,14 @@ function blocks(lines, ui) {
       const end = until(i);
       out.push(`<details><summary>${inline(m[1])}</summary>${blocks(lines.slice(i + 1, end), ui)}</details>`);
       i = end;
+    } else if (line.startsWith("@term ")) {
+      const terms = [];
+      for (; lines[i]?.startsWith("@term "); i++) {
+        const [word, meaning, slug] = lines[i].slice(6).split(" | ");
+        terms.push(`<div><dt>${inline(word)}</dt><dd>${inline(meaning)} <a href="${slug}.html" aria-label="${ui.lesson} ${lessonNumber(slug)}">${lessonNumber(slug)}</a></dd></div>`);
+      }
+      i--;
+      out.push(`<dl class="uses">${terms.join("")}</dl>`);
     } else if (line.startsWith("@")) throw new Error(`Unknown block: ${line}`);
     else out.push(`<p>${inline(line)}</p>`);
   }
@@ -190,8 +212,8 @@ function blocks(lines, ui) {
   return out.join("\n");
 }
 
-function parse(lang, file) {
-  const [head, ...rest] = read(`content/${lang}/${file}`).split(/^(?=\? )/m);
+function parse(lang, file, dir = "content") {
+  const [head, ...rest] = read(`${dir}/${lang}/${file}`).split(/^(?=\? )/m);
   const lines = head.split("\n");
   const field = (name) => {
     const at = lines.findIndex((l) => l.startsWith(`${name}: `));
@@ -209,7 +231,7 @@ function parse(lang, file) {
     if (parsed.length !== 3 || parsed.filter((o) => o.right).length !== 1) throw new Error(`${lang}/${file}: ${ask}`);
     return { ask: ask.slice(2), options: parsed };
   });
-  return { file, slug: file.slice(3, -3), title, lead, lines, quiz };
+  return { file, slug: file.replace(/^\d+-|\.md$/g, ""), title, lead, lines, quiz };
 }
 
 const TICK = '<svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg>';
@@ -259,8 +281,13 @@ for (const lang of ["en", "hi"]) if (Object.keys(USES[lang]).sort().join() !== s
 const files = readdirSync("content/en").sort();
 if (files.join() !== readdirSync("content/hi").sort().join()) throw new Error("English and Hindi lessons do not match");
 
+// Pages without a number or a quiz.
+const EXTRAS = ["plan.md", "glossary.md"];
+
 for (const lang of ["en", "hi"]) {
   const ui = UI[lang];
+  const extras = EXTRAS.map((f) => parse(lang, f, "pages"));
+  const extraLinks = (current) => `<h2>${ui.extras}</h2><ul>${extras.map((e) => `<li><a href="${e.slug}.html"${e.slug === current ? ' aria-current="page"' : ""}>${inline(e.title)}</a></li>`).join("")}</ul>`;
   const lessons = files.map((f) => parse(lang, f));
   mkdirSync(`docs/${lang}`, { recursive: true });
 
@@ -282,17 +309,30 @@ for (const lang of ["en", "hi"]) {
 <div><h2>${ui.index}</h2><p>${ui.indexNote}</p>
 <div class="ledger"><div class="ledger-head" aria-hidden="true"><span>${ui.no}</span><span>${ui.lesson}</span><span>${ui.marks}</span></div>
 <ol>${list}</ol></div></div>
-<div class="needs"><h2>${ui.needs}</h2><ul>${ui.needsList.map((n) => `<li>${n}</li>`).join("")}</ul></div>
+<div class="needs">${extraLinks()}<h2>${ui.needs}</h2><ul>${ui.needsList.map((n) => `<li>${n}</li>`).join("")}</ul></div>
 </section>
 </main>`,
   }));
+
+  for (const e of extras) {
+    writeFileSync(`docs/${lang}/${e.slug}.html`, page({
+      lang, title: `${e.title} | ${ui.site}`, description: e.lead, path: `${e.slug}.html`,
+      body: `<div class="lesson wrap">
+<nav class="side" aria-label="${ui.lessons}"><details open><summary>${ui.lessons}</summary><ol>${list}</ol><div class="extras">${extraLinks(e.slug)}</div></details></nav>
+<main id="main"><article>
+<h1>${inline(e.title)}</h1>
+<p class="lead">${inline(e.lead)}</p>
+${blocks(e.lines, ui)}
+</article></main></div>`,
+    }));
+  }
 
   lessons.forEach((l, i) => {
     const prev = lessons[i - 1], next = lessons[i + 1];
     writeFileSync(`docs/${lang}/${l.slug}.html`, page({
       lang, title: `${l.title} | ${ui.site}`, description: l.lead, path: `${l.slug}.html`, slug: l.slug,
       body: `<div class="lesson wrap">
-<nav class="side" aria-label="${ui.lessons}"><details open><summary>${ui.lessons}</summary><ol>${list.replace(`<a href="${l.slug}.html">`, `<a href="${l.slug}.html" aria-current="page">`)}</ol></details></nav>
+<nav class="side" aria-label="${ui.lessons}"><details open><summary>${ui.lessons}</summary><ol>${list.replace(`<a href="${l.slug}.html">`, `<a href="${l.slug}.html" aria-current="page">`)}</ol><div class="extras">${extraLinks()}</div></details></nav>
 <main id="main"><article>
 <h1>${inline(l.title)}</h1>
 <p class="lead">${inline(l.lead)}</p>

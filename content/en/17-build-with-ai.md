@@ -10,7 +10,7 @@ lead: Coding agents can now write most of a small app. That moves your job from 
 3. **Write the check.** A test or an example with the expected result, before the code.
 4. **Take small steps.** One change at a time, small enough for you to read.
 5. **Run it.** Then read what changed, and ask about any line that you do not understand.
-6. **Save the good state.** Commit in Git, so that a bad step costs you one minute and not one evening.
+6. **Save the good state.** Commit in Git, so that a bad step costs you one minute and not one evening. Lesson {{ship}} has the five commands.
 
 ## A brief worth copying
 
