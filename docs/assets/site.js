@@ -85,6 +85,13 @@ if (go) {
 const side = $(".side details");
 if (side && !matchMedia("(min-width:62rem)").matches) side.open = false;
 
+/* On large screens the list scrolls by itself, so show the current lesson in it. */
+const here = $(".side [aria-current]");
+if (side?.open && here) {
+  const box = side.parentElement;
+  box.scrollTop = here.getBoundingClientRect().top - box.getBoundingClientRect().top - box.clientHeight / 2;
+}
+
 for (const button of $$("[data-copy]")) {
   if (!navigator.clipboard) continue;
   button.hidden = false;
@@ -114,6 +121,110 @@ function el(tag, props = {}, ...children) {
 }
 
 const demos = {
+  prompt(root, t) {
+    const boxes = Object.fromEntries(t.fields.map(([key]) => [key, el("textarea", { id: `prompt-${key}`, rows: 2, value: t.start[key] })]));
+    const tag = (name, text) => text && `<${name}>\n${text}\n</${name}>`;
+    const head = (name, text) => text && `# ${name}\n${text}`;
+    const join = (...parts) => parts.filter(Boolean).join("\n\n");
+    const lines = (...parts) => parts.filter(Boolean).join("\n");
+    // Each family gets a list of [message, text].
+    const pack = {
+      claude: (v) => [["system", v.role], ["user", join(tag("facts", v.facts), v.example && tag("examples", tag("example", v.example)), tag("rules", lines(v.limits, v.format)), v.task)]],
+      gpt: (v) => [["developer", join(head("Identity", v.role), head("Instructions", lines(v.limits, v.format)), head("Examples", v.example), head("Context", v.facts))], ["user", v.task]],
+      gemini: (v) => [["system instruction", join(lines(v.role, v.limits, v.format), tag("example", v.example))], ["user", join(tag("context", v.facts), v.task && lines(v.facts && t.above, v.task))]],
+      open: (v) => [["system", join(v.role, v.facts, lines(v.limits, v.format), v.example)], ["user", v.task]],
+    };
+    const out = el("pre", { tabIndex: 0 });
+    const why = el("p", { className: "say" });
+    const missing = el("p", { className: "bad" });
+    missing.setAttribute("aria-live", "polite");
+    let family = "claude";
+    const draw = () => {
+      const v = Object.fromEntries(Object.entries(boxes).map(([key, box]) => [key, box.value.trim()]));
+      const messages = pack[family](v).filter(([, text]) => text);
+      out.textContent = family === "open"
+        ? `messages = ${JSON.stringify(messages.map(([role, content]) => ({ role, content })), null, 2)}\ntokenizer.apply_chat_template(messages, add_generation_prompt=True)`
+        : messages.map(([role, text]) => `[${role}]\n${text}`).join("\n\n");
+      why.textContent = t.why[family];
+      missing.replaceChildren(...t.fields.filter(([key]) => !v[key]).map(([key, label]) => el("span", { textContent: `${t.missing}: ${label}. (${t.costs[key]})` })));
+      missing.hidden = !missing.childElementCount;
+      for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.family === family);
+    };
+    const buttons = Object.entries(t.families).map(([key, name]) => {
+      const button = el("button", { type: "button", textContent: name });
+      button.dataset.family = key;
+      button.addEventListener("click", () => { family = key; draw(); });
+      return button;
+    });
+    const fields = t.fields.map(([key, label]) => {
+      boxes[key].addEventListener("input", draw);
+      return el("div", {}, el("label", { htmlFor: boxes[key].id, textContent: label }), boxes[key]);
+    });
+    const copy = el("button", { type: "button", textContent: t.copy, hidden: !navigator.clipboard });
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(out.textContent); } catch { return; }
+      copy.textContent = t.copied;
+      setTimeout(() => { copy.textContent = t.copy; }, 1800);
+    });
+    root.append(el("div", { className: "fields" }, ...fields), el("p", { className: "label", textContent: t.family }), el("div", { className: "tries" }, ...buttons), why, missing, out, copy);
+    draw();
+  },
+
+  solo(root, t) {
+    const start = { clients: 4, price: 8000, hours: 14, other: 50, tools: 4000 };
+    const inputs = {};
+    const out = el("ul");
+    out.setAttribute("aria-live", "polite");
+    const busy = el("p", { className: "bad", textContent: t.busy });
+    const money = (x) => Math.round(x).toLocaleString(LOCALE);
+    const draw = () => {
+      const v = Object.fromEntries(Object.keys(start).map((k) => [k, Math.max(0, Number(inputs[k].value) || 0)]));
+      const left = v.clients * v.price - v.tools;
+      const lose = Math.max(0, v.clients - 1) * v.price - v.tools;
+      const hours = v.clients * v.hours + v.other;
+      const line = (label, value, bad) => el("li", {}, `${label}: `, el("b", { textContent: value, className: bad ? "bad" : "" }));
+      out.replaceChildren(
+        line(t.left, money(left), left <= 0),
+        line(t.total, Math.round(hours)),
+        line(t.perHour, hours ? money(left / hours) : "0", left <= 0),
+        line(t.lose, money(lose), lose <= 0),
+      );
+      busy.hidden = hours <= 180;
+    };
+    const fields = el("div", { className: "fields" }, ...Object.keys(start).map((k) => {
+      inputs[k] = el("input", { type: "number", min: 0, step: "any", value: start[k], id: `solo-${k}`, inputMode: "decimal" });
+      inputs[k].addEventListener("input", draw);
+      return el("div", {}, el("label", { htmlFor: `solo-${k}`, textContent: t[k] }), inputs[k]);
+    }));
+    root.append(fields, out, busy, el("small", { textContent: t.note }));
+    draw();
+  },
+
+  mock(root, t) {
+    const cards = $$("article details");
+    let queue = [];
+    let card;
+    const ask = el("p", { className: "say" });
+    ask.setAttribute("aria-live", "polite");
+    const show = el("button", { type: "button", textContent: t.show, hidden: true });
+    const go = el("button", { type: "button", textContent: t.go });
+    go.addEventListener("click", () => {
+      // Every question comes once before any comes again.
+      if (!queue.length) queue = cards.map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).map(([, c]) => c);
+      card = queue.pop();
+      card.open = false;
+      ask.textContent = $("summary", card).textContent;
+      go.textContent = t.again;
+      show.hidden = false;
+    });
+    show.addEventListener("click", () => {
+      card.open = true;
+      $("summary", card).focus();
+      card.scrollIntoView({ block: "center" });
+    });
+    root.append(el("p", { className: "label", textContent: t.label }), ask, el("div", { className: "tries" }, go, show));
+  },
+
   fit(root, t) {
     const answers = [null, null, null, null];
     const verdict = el("p", { className: "say" });

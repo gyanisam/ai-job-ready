@@ -195,3 +195,11 @@ article details>p{padding-bottom:1rem}
   .side{position:sticky;top:5rem;align-self:start;max-height:calc(100vh - 6rem);overflow:auto;font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.code .use{margin:0;padding:.7rem 1rem;border-top:1px solid var(--line);font-size:1rem;line-height:1.5}
+.uses{margin:1rem 0 0}
+.uses>div{padding:.7rem 0;border-top:1px solid var(--line)}
+.uses dt{font-weight:700}
+.uses dd{margin:0;line-height:1.5}
+.demo pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--page);border:1px solid var(--line);border-radius:5px}
+.demo .tries button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.demo .bad span{display:block}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude को अच्छा prompt दीजिए | मुझे AI की नौकरी के लिए तैयार करो</title>
+<meta name="description" content="Brief लिखना आपने lesson {{prompting}} में सीखा। यहाँ वे बातें हैं जो Claude के लिए ख़ुद Anthropic बताता है, और कुछ बिगड़े हुए prompts जिन्हें आपको ठीक करना है।">
+<meta name="theme-color" content="#cfa172">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/claude.html">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-lang="hi" data-slug="claude">
+<a class="skip" href="#main">सीधे lesson पर जाएँ</a>
+<header class="top">
+<a class="brand" href="./">मुझे AI की नौकरी के लिए तैयार करो</a>
+<a class="lang" href="../en/claude.html" lang="en" hreflang="en" data-setlang="en" title="यह page अंग्रेज़ी में पढ़ें">English</a>
+</header>
+<div class="lesson wrap">
+<nav class="side" aria-label="सभी lessons"><details open><summary>सभी lessons</summary><ol><li class="part"><h3>सोच बदलिए</h3><ol><li data-lesson="the-job"><a href="the-job.html"><span class="n">1</span><span class="t">असल में यह नौकरी है क्या</span></a><span class="m" data-marks="the-job"></span></li>
+<li data-lesson="how-llms-work"><a href="how-llms-work.html"><span class="n">2</span><span class="t">LLM काम कैसे करता है</span></a><span class="m" data-marks="how-llms-work"></span></li>
+<li data-lesson="ai-first"><a href="ai-first.html"><span class="n">3</span><span class="t">AI-first सोचिए</span></a><span class="m" data-marks="ai-first"></span></li>
+<li data-lesson="delegate"><a href="delegate.html"><span class="n">4</span><span class="t">काम सौंपिए, समझाइए, जाँचिए</span></a><span class="m" data-marks="delegate"></span></li></ol></li>
+<li class="part"><h3>Bot बनाइए और जाँचिए</h3><ol><li data-lesson="first-call"><a href="first-call.html"><span class="n">5</span><span class="t">Python और पहली API call</span></a><span class="m" data-marks="first-call"></span></li>
+<li data-lesson="prompting"><a href="prompting.html"><span class="n">6</span><span class="t">ऐसे prompt जो टिकें</span></a><span class="m" data-marks="prompting"></span></li>
+<li data-lesson="claude"><a href="claude.html" aria-current="page"><span class="n">7</span><span class="t">Claude को अच्छा prompt दीजिए</span></a><span class="m" data-marks="claude"></span></li>
+<li data-lesson="every-model"><a href="every-model.html"><span class="n">8</span><span class="t">एक brief, हर model</span></a><span class="m" data-marks="every-model"></span></li>
+<li data-lesson="retrieval"><a href="retrieval.html"><span class="n">9</span><span class="t">उसे सही जानकारी दीजिए (RAG)</span></a><span class="m" data-marks="retrieval"></span></li>
+<li data-lesson="i-dont-know"><a href="i-dont-know.html"><span class="n">10</span><span class="t">उसे &quot;मुझे नहीं पता&quot; कहना सिखाइए</span></a><span class="m" data-marks="i-dont-know"></span></li>
+<li data-lesson="evals"><a href="evals.html"><span class="n">11</span><span class="t">Evals: साबित कीजिए कि यह चलता है</span></a><span class="m" data-marks="evals"></span></li>
+<li data-lesson="agents"><a href="agents.html"><span class="n">12</span><span class="t">Tools और agents</span></a><span class="m" data-marks="agents"></span></li>
+<li data-lesson="safety-cost"><a href="safety-cost.html"><span class="n">13</span><span class="t">सुरक्षा, privacy और खर्च</span></a><span class="m" data-marks="safety-cost"></span></li>
+<li data-lesson="build-with-ai"><a href="build-with-ai.html"><span class="n">14</span><span class="t">Coding agent के साथ बनाइए</span></a><span class="m" data-marks="build-with-ai"></span></li></ol></li>
+<li class="part"><h3>Models और LoRA</h3><ol><li data-lesson="models"><a href="models.html"><span class="n">15</span><span class="t">Model के अंदर क्या है</span></a><span class="m" data-marks="models"></span></li>
+<li data-lesson="lora"><a href="lora.html"><span class="n">16</span><span class="t">LoRA, एक-एक step में</span></a><span class="m" data-marks="lora"></span></li>
+<li data-lesson="train-lora"><a href="train-lora.html"><span class="n">17</span><span class="t">अपना पहला LoRA train कीजिए</span></a><span class="m" data-marks="train-lora"></span></li></ol></li>
+<li class="part"><h3>इसे फ़ायदे में बदलिए</h3><ol><li data-lesson="use-cases"><a href="use-cases.html"><span class="n">18</span><span class="t">Business की समस्या से use case तक</span></a><span class="m" data-marks="use-cases"></span></li>
+<li data-lesson="redesign"><a href="redesign.html"><span class="n">19</span><span class="t">पूरा workflow नए सिरे से बनाइए</span></a><span class="m" data-marks="redesign"></span></li>
+<li data-lesson="solo"><a href="solo.html"><span class="n">20</span><span class="t">अकेले company चलाइए</span></a><span class="m" data-marks="solo"></span></li>
+<li data-lesson="portfolio"><a href="portfolio.html"><span class="n">21</span><span class="t">सबूत बनाइए</span></a><span class="m" data-marks="portfolio"></span></li>
+<li data-lesson="resume"><a href="resume.html"><span class="n">22</span><span class="t">ऐसा resume जो पढ़ा जाए</span></a><span class="m" data-marks="resume"></span></li>
+<li data-lesson="interview"><a href="interview.html"><span class="n">23</span><span class="t">Interview का दिन</span></a><span class="m" data-marks="interview"></span></li>
+<li data-lesson="questions"><a href="questions.html"><span class="n">24</span><span class="t">सवालों का ख़ज़ाना</span></a><span class="m" data-marks="questions"></span></li></ol></li></ol></details></nav>
+<main id="main"><article>
+<h1>Claude को अच्छा prompt दीजिए</h1>
+<p class="lead">Brief लिखना आपने lesson <a href="prompting.html">6</a> में सीखा। यहाँ वे बातें हैं जो Claude के लिए ख़ुद Anthropic बताता है, और कुछ बिगड़े हुए prompts जिन्हें आपको ठीक करना है।</p>
+<dl class="shift"><div><dt>पुरानी आदत</dt><dd>Claude को बताना कि क्या करना है, हर बार और ज़ोर से।</dd></div><div><dt>AI-first</dt><dd>Claude को वजह बताना, उदाहरण दिखाना, और सामग्री को निर्देशों से अलग रखना।</dd></div></dl>
+<h2>साथी वाली जाँच</h2>
+<p>Anthropic की सलाह है कि Claude को ऐसा होशियार नया कर्मचारी समझिए जिसे आपके दफ़्तर का कुछ पता नहीं। अपना prompt किसी ऐसे साथी को दिखाइए जो यह काम नहीं जानता। वह उलझ जाए, तो Claude भी उलझेगा।</p>
+<h2>आठ आदतें जो काम आती हैं</h2>
+<ol>
+<li><strong>वजह बताइए।</strong> <code>Ellipsis कभी मत लगाओ</code> एक नियम है। <code>इसे एक machine पढ़कर सुनाएगी, और वह ellipsis बोल नहीं पाती</code> से Claude बाकी मामले भी ख़ुद समझ लेता है।</li>
+<li><strong>3 से 5 उदाहरण दिखाइए।</strong> असली काम से मिलते-जुलते, और उनमें एक अटपटा मामला भी। हर एक को <code>&lt;example&gt;</code> tags में रखिए।</li>
+<li><strong>हर हिस्से पर tags लगाइए।</strong> <code>&lt;policies&gt;</code> और <code>&lt;question&gt;</code> जैसे tags से आपकी सामग्री निर्देश नहीं समझी जाती। किसी नाम में जादू नहीं है, इसलिए साफ़ नाम चुनिए और हर जगह वही रखिए।</li>
+<li><strong>लंबी सामग्री पहले, सवाल आख़िर में।</strong> Anthropic की जाँच में इससे जवाब 30% तक बेहतर हुए, ख़ासकर कई लंबे documents के साथ।</li>
+<li><strong>पहले उद्धरण माँगिए।</strong> Document लंबा हो, तो Claude से पहले काम की lines ज्यों की त्यों निकलवाइए, फिर उन्हीं से जवाब।</li>
+<li><strong>क्या करना है, यह बताइए, सिर्फ़ क्या नहीं करना है, यह नहीं।</strong> <code>Bullet points मत बनाओ</code> से बेहतर है <code>बहते हुए paragraphs में लिखो</code>।</li>
+<li><strong>काम माँगिए।</strong> <code>क्या आप कुछ बदलाव सुझा सकते हैं?</code> पर सुझाव मिलेंगे। <code>इस function को बदलो</code> पर बदलाव।</li>
+<li><strong>भूमिका एक line में दीजिए।</strong> <code>आप एक छोटी दुकान के support assistant हैं</code> काफ़ी है। तारीफ़ों का पूरा page नहीं चाहिए।</li>
+</ol>
+<h2>सब कुछ एक file में</h2>
+<figure class="code"><figcaption><span>claude.py</span><button type="button" data-copy hidden>Copy करें</button><a href="../code/claude.py" download>Download करें</a></figcaption><pre tabindex="0" lang="en"><code>import anthropic
+
+from shop import POLICIES
+
+RULES = &quot;&quot;&quot;You are the support assistant for a small shop.
+Customers read your reply on a phone, so use at most two short sentences.
+Answer from the policies. If they do not cover the question, say that
+a person will call back, because a wrong promise costs the shop money.&quot;&quot;&quot;
+
+# Long material first, the question last. Tags keep the two apart.
+PROMPT = &quot;&quot;&quot;&lt;policies&gt;
+{policies}
+&lt;/policies&gt;
+
+&lt;examples&gt;
+&lt;example&gt;
+Customer: Do you repair phones?
+Reply: Our policies do not cover repairs. A person will call you back.
+&lt;/example&gt;
+&lt;/examples&gt;
+
+&lt;question&gt;
+{question}
+&lt;/question&gt;
+
+Find the policy that fits, then reply to the customer.&quot;&quot;&quot;
+
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from your environment
+
+
+def ask(question):
+    policies = &quot;\n&quot;.join(f&quot;{name}: {text}&quot; for name, text in POLICIES.items())
+    reply = client.messages.create(
+        model=&quot;claude-haiku-5-5&quot;,  # small and cheap, enough for this job
+        max_tokens=4000,  # Claude's thinking counts towards this too
+        system=RULES,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: PROMPT.format(policies=policies, question=question)}],
+    )
+    if reply.stop_reason != &quot;end_turn&quot;:
+        return f&quot;No complete answer ({reply.stop_reason}). Pass this one to a person.&quot;
+    return &quot;&quot;.join(block.text for block in reply.content if block.type == &quot;text&quot;)
+
+
+print(ask(&quot;The cup arrived broken. What now?&quot;))
+print(ask(&quot;Can you gift-wrap it?&quot;))</code></pre><p class="use"><b>Business में इस्तेमाल:</b> Customers को पहला जवाब, जो आपकी policy के अंदर रहे। नापिए कि कितने जवाब बिना बदले भेजे गए।</p></figure>
+<p>इसमें course की वही दुकान है, इसलिए इसे <code>shop.py</code> के साथ रखिए। पहले <code>pip install anthropic</code> चलाइए। Claude API paid है, इसलिए खर्च की छोटी सीमा लगाइए। चाहें तो यही prompt Claude app में डालकर भी वही बात सीख सकते हैं।</p>
+<h2>पुरानी सलाह जिसे छोड़ देना है</h2>
+<p>Online मिलने वाले बहुत-से Claude tips पुराने models के लिए लिखे गए थे। आज के models अलग हैं:</p>
+<ul>
+<li><strong>चिल्लाना।</strong> <code>CRITICAL: ALWAYS use the search tool</code> सुस्त models का इलाज था। नए models इस पर ज़रूरत से ज़्यादा कर बैठते हैं, इसलिए बताइए कि tool कब काम आता है।</li>
+<li><strong>Claude के जवाब के पहले शब्द ख़ुद लिख देना।</strong> Claude 4.6 models से API इसे मना कर देता है। इसकी जगह structured output लीजिए।</li>
+<li><strong>उसकी सोच का हर step लिखकर देना।</strong> &quot;ध्यान से सोचो&quot; जैसी आम बात अक्सर आपके दस steps वाले plan से बेहतर निकलती है। गहराई अब <strong>effort</strong> नाम की setting से तय होती है।</li>
+<li><strong>उसकी अंदर की सोच छपवाना।</strong> कुछ models मना कर सकते हैं। इसकी जगह जवाब की छोटी-सी वजह माँगिए।</li>
+</ul>
+<p>हर Claude model का अपना सलाह वाला page भी है, link नीचे है। Model बदलें तो उसे पढ़िए, और अपने evals दोबारा चलाइए।</p>
+<h2>इन prompts को ठीक कीजिए</h2>
+<p>पहले अपना version लिखिए। फिर card खोलिए।</p>
+<details><summary><code>इस contract का सार बताओ। कुछ भी मत छोड़ना!!!</code></summary><p><strong>गड़बड़ क्या है:</strong> न पढ़ने वाले का पता, न मक़सद का, और बारीकी की जगह चिल्लाहट।</p>
+<p><code>मेरी छोटी दुकान है और शुक्रवार तक तय करना है कि इस पर दस्तख़त करने हैं या नहीं। पहले payment, contract ख़त्म करने और जुर्माने वाली lines &lt;quotes&gt; tags में ज्यों की त्यों निकालो। फिर हर एक को आसान वाक्य में समझाओ, और बताओ कि वकील से क्या पूछना चाहिए।</code></p>
+<p>Contract इस सब के ऊपर आएगा, <code>&lt;contract&gt;</code> tags के अंदर।</p></details>
+<details><summary><code>Formal मत रहो। लंबा मत लिखो। मुश्किल शब्द मत लो।</code></summary><p><strong>गड़बड़ क्या है:</strong> बचने की तीन बातें हैं, करने की एक भी नहीं।</p>
+<p><code>ऐसे लिखो जैसे पड़ोसी से बात हो रही हो, दो या तीन छोटे वाक्यों में। हमारे customers इसे काम के बीच phone पर पढ़ते हैं।</code></p></details>
+<details><summary><code>ज़रा यह product description देख लो?</code></summary><p><strong>गड़बड़ क्या है:</strong> &quot;देख लो&quot; कोई काम नहीं है। हो सकता है बस तारीफ़ मिल जाए।</p>
+<p><code>यह description उन माता-पिता के लिए दोबारा लिखो जो पहला school bag ख़रीद रहे हैं। Size और price बिल्कुल वही रखो। जवाब में सिर्फ़ नई description दो।</code></p></details>
+<details><summary><code>इस message को refund, delivery या other में बाँटो।</code> मिले-जुले messages पर गलती होती है।</summary><p><strong>गड़बड़ क्या है:</strong> मुश्किल वाला मामला कभी दिखाया ही नहीं गया।</p>
+<p>उदाहरण जोड़िए, और उनमें मुश्किल वाला भी रखिए: <code>&lt;example&gt;Message: सामान देर से आया, इसलिए मुझे पैसे वापस चाहिए। Label: refund। वजह: customer पैसे माँग रहा है, देरी सिर्फ़ कारण है।&lt;/example&gt;</code> फिर ऐसे messages पर जाँचिए जो आपके उदाहरणों में नहीं हैं।</p></details>
+<aside class="try"><h2>अब आपकी बारी</h2><p>तीन या उससे ज़्यादा pages का कोई असली document लीजिए। Claude से एक ही सवाल दो बार पूछिए: एक बार सवाल document के ऊपर रखकर, और एक बार document को tags में, सवाल नीचे और साथ में उद्धरण माँगकर। दोनों जवाब page से मिलाइए। लिखिए कि सही कौन-सा था, यह नहीं कि सुनने में अच्छा कौन-सा लगा।</p></aside>
+<h2>स्रोत</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Anthropic: prompting best practices</a></li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">Anthropic: Claude Opus 5.6 के लिए सलाह</a></li>
+</ul>
+</article>
+<section class="test"><h2>अपनी जाँच कीजिए</h2><p>अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।</p>
+<div class="sheet" data-quiz="claude">
+<div class="q" data-q="0" role="group" aria-labelledby="q0">
+<h3 class="ask" id="q0">आपके पास 40 pages की report और एक सवाल है। Prompt कैसे जमाएँगे?</h3>
+<button type="button" class="opt" data-right="0" data-note="तमीज़दार। पर सवाल अब 40 pages दूर है।"><span>पहले सवाल, फिर report, फिर &quot;please&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। लंबी सामग्री पहले, सवाल बाद में।"><span>Report tags में, और सवाल सबसे आख़िर में</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="होशियार है, अंतर्यामी नहीं।"><span>सिर्फ़ सवाल, Claude तो होशियार है</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="1" role="group" aria-labelledby="q1">
+<h3 class="ask" id="q1">जो मामले आपने सोचे भी नहीं, उन पर Claude किस निर्देश को सबसे अच्छे से लागू करेगा?</h3>
+<button type="button" class="opt" data-right="1" data-note="सही। जो नियम से छूट गया, उसे वजह सँभाल लेती है।"><span>&quot;40 शब्दों से कम रखो, क्योंकि यह घड़ी पर दिखेगा&quot;</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="अब जवाब छोटा है, और थोड़ा डरा हुआ भी।"><span>&quot;छोटा रखो!!!&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="यह तो राशिफल हो गया।"><span>&quot;संक्षिप्त पर विस्तृत और फिर भी छोटा&quot;</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="q" data-q="2" role="group" aria-labelledby="q2">
+<h3 class="ask" id="q2">2024 का एक blog कहता है कि Claude के जवाब के पहले शब्द आप लिख दें। Model आज का है। अब?</h3>
+<button type="button" class="opt" data-right="0" data-note="API error देगा। वह भी अमर है।"><span>कर देते हैं, blog अमर होते हैं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="0" data-note="वही error, बस ज़ोर से।"><span>Capitals में कर देते हैं</span><svg class="cross" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M6 6 L27 27 M26 5 L5 28"/></svg></button>
+<button type="button" class="opt" data-right="1" data-note="सही। पुराने नुस्ख़े expire होते हैं। Official page देखिए।"><span>Structured output या format का साफ़ निर्देश</span><svg class="tick" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 18 L12 27 L29 5"/></svg></button>
+<p class="pen" aria-live="polite"></p>
+</div>
+<div class="total"><p class="pen" data-total aria-live="polite"></p><button type="button" data-clear hidden>यह test मिटाएँ</button></div>
+</div></section>
+<nav class="pager"><a href="prompting.html" rel="prev"><small>पिछला</small>ऐसे prompt जो टिकें</a><a href="every-model.html" rel="next"><small>अगला</small>एक brief, हर model</a></nav>
+</main></div>
+<footer class="foot"><p>Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।</p><p>आपके अंक सिर्फ़ इसी browser में save होते हैं।</p></footer>
+<script type="application/json" id="data">{"ui":{"wrong":"गलत","s0":"3 में से 0। यह page नाराज़ नहीं है, बस निराश है। दोबारा पढ़िए।","s1":"3 में से 1। इतने तो तुक्के से भी आ जाते हैं।","s2":"3 में से 2। इज़्ज़त बच गई। मौसी फिर भी पूछेंगी कि एक नंबर कहाँ गया।","s3":"3 में से 3। ठीक है, बहुत बढ़िया। अब हवा में मत उड़िए।","copied":"Copy हो गया","resume":"यहाँ से आगे बढ़ें: lesson"},"demo":{"prompt":{"family":"Model का परिवार","families":{"claude":"Claude","gpt":"GPT","gemini":"Gemini","open":"Open models"},"fields":[["role","भूमिका, एक line में"],["task","काम"],["facts","जानकारी"],["limits","सीमाएँ, और पक्का न हो तो क्या करना है"],["format","Format"],["example","एक उदाहरण"]],"start":{"role":"आप एक छोटी दुकान के support assistant हैं।","task":"इस customer को जवाब दीजिए: Cup टूटा हुआ आया है। अब क्या करें?","facts":"टूटा या ख़राब सामान delivery के 15 दिन के अंदर मुफ़्त बदला जा सकता है।","limits":"सिर्फ़ दी गई जानकारी इस्तेमाल कीजिए। उसमें बात न हो, तो कहिए कि हमारी team call करेगी।","format":"ज़्यादा से ज़्यादा दो छोटे वाक्य।","example":"Customer: क्या आप phone ठीक करते हैं?\nजवाब: हमारी policy में repair शामिल नहीं है। हमारी team आपको call करेगी।"},"why":{"claude":"हर हिस्सा tags में, लंबी सामग्री पहले, काम सबसे आख़िर में।","gpt":"Developer message में headings: पहचान, निर्देश, उदाहरण, फिर संदर्भ। काम user message में जाता है।","gemini":"भूमिका, सीमाएँ और format पहले। फिर जानकारी, और सवाल सबसे आख़िर में।","open":"सीधे-सादे messages। छिपे हुए निशान model का अपना chat template लगाता है।"},"missing":"अभी ख़ाली है","costs":{"role":"model अंदाज़ा लगाएगा कि वह कौन है","task":"model अंदाज़ा लगाएगा कि आपको क्या चाहिए","facts":"model इसे गढ़ लेगा","limits":"उसे पता नहीं होगा कि कहाँ रुकना है","format":"जैसा उसका मन, वैसा जवाब","example":"उसने देखा ही नहीं कि अच्छा जवाब कैसा होता है"},"above":"ऊपर दी गई जानकारी के आधार पर:","copy":"Prompt copy करें","copied":"Copy हो गया"},"solo":{"clients":"Customers","price":"हर customer से महीने की क़ीमत","hours":"हर customer पर महीने में काम के घंटे","other":"Sales, support और दफ़्तरी काम के घंटे, महीने में","tools":"Tools और बाकी खर्च, महीने में","left":"Tax से पहले बचा","perHour":"काम के हर घंटे पर बचा","total":"महीने में काम के घंटे","lose":"सबसे बड़ा customer चला जाए, तो बचेगा","busy":"यह 180 घंटे से ज़्यादा है। आपने ख़ुद को दो बार नौकरी पर रख लिया है।","note":"सारे numbers उदाहरण हैं, अनुमान नहीं। सभी customers बराबर माने गए हैं। हर जगह एक ही currency रखिए।"},"mock":{"go":"मुझसे सवाल पूछो","again":"अगला सवाल","show":"जवाब दिखाओ","label":"आपके लिए सवाल"},"fit":{"name":"आपका काम","ph":"जैसे: customers के reviews का जवाब देना","qs":["जवाब पूरी तरह किसी तय नियम या formula से निकलता है","AI को सारी ज़रूरी जानकारी दी जा सकती है","ख़ुद करने से जल्दी नतीजा जाँचा जा सकता है","गलती सस्ती है और आसानी से सुधर सकती है"],"yes":"हाँ","no":"नहीं","out":{"rule":["सीधा code या spreadsheet लीजिए।","जो नियम कभी नहीं बदलता, उसे अंदाज़ा लगाने वाला model नहीं चाहिए।"],"facts":["पहले जानकारी जुटाइए।","उसके बिना AI ख़ाली जगह को पूरे भरोसे से कहानी से भर देगा।"],"check":["काम अपने पास रखिए। AI से सिर्फ़ ideas और सवाल लीजिए।","जिसे जाँच नहीं सकते, उस पर दस्तख़त भी नहीं कर सकते।"],"draft":["Draft AI बनाए, हर एक को मंज़ूरी आप दें।","जाँचना जल्दी हो जाता है, पर गलती चुभेगी।"],"full":["सौंप दीजिए, और कुछ नमूने जाँचते रहिए।","गलती सस्ती है और दिख जाती है। फिर भी हर हफ़्ते कुछ पढ़िए, क्योंकि सस्ती का मतलब कभी नहीं, यह नहीं होता।"]}},"memory":{"size":"Weights, अरब में","bits":"हर weight के bits","out":"सिर्फ़ weights के लिए चाहिए क़रीब","note":"अरब weights × bits ÷ 8 = GB। 4-bit वाली असली files अक्सर थोड़ी बड़ी होती हैं।"},"lora":{"width":"Table का size (model की चौड़ाई)","rank":"Rank","full":"Full fine-tuning train करता है","lora":"LoRA train करता है","share":"table का","note":"यह weights की एक चौकोर table का हिसाब है। Model में ऐसी बहुत सारी होती हैं।"},"route":{"ask":"बिगड़ क्या रहा है?","opts":[["कोई तय नियम हाथ से लागू हो रहा है","सीधा code","नियम पूरा लिखा जा सकता है, तो उसे code में लिखिए। वह सटीक, सस्ता और जाँचने में आसान है।"],["जवाब में हमारी जानकारी नहीं है, या पुरानी है","Retrieval (RAG)","Model को सही समय पर सही पन्ना चाहिए। Training से आज की जानकारी weights में जम जाएगी।"],["जानकारी सही है, पर अंदाज़, format या label गलत है","उदाहरणों वाला बेहतर prompt, फिर LoRA","बर्ताव दिखाकर सिखाया जा सकता है। अच्छा prompt भी test में fail हो और मात्रा ज़्यादा हो, तो सही उदाहरणों पर LoRA train कीजिए।"],["Quality अच्छी है, पर धीमा या महँगा है","कम text और छोटा model, फिर LoRA","पहले prompt छोटा कीजिए और छोटे models आज़माइए। छोटा model ज़रा-सा चूके, तो LoRA उसे पार करा सकता है।"],["कई systems में कई steps करने पड़ते हैं","Script, या सीमाओं वाला agent","Steps तय हैं तो script। रास्ता बदलता रहता है तो agent, और जो वापस न हो सके उस पर इंसान की मंज़ूरी।"],["पक्का नहीं, बस सबको AI चाहिए","रुकिए, और काम होते हुए देखिए","जो लोग यह काम करते हैं, उनके साथ एक घंटा बैठिए। जिस समस्या का नाम ही न पता हो, उसकी कोई तकनीक नहीं होती।"]]},"value":{"n":"महीने में कितने काम","min":"आज हर काम में minutes","rate":"एक घंटे के काम का खर्च","share":"AI कितना हिस्सा सँभालेगा, % में","check":"AI का हर नतीजा जाँचने में minutes","run":"चलाने का महीने का खर्च","setup":"बनाने का खर्च","today":"आज का खर्च, हर महीने","after":"बाद का खर्च, हर महीने","gain":"हर महीने फ़ायदा","back":"बनाने का खर्च कितने महीनों में निकलेगा","never":"इन numbers पर कभी नहीं","half":"AI उसका आधा ही सँभाले, तो हर महीने फ़ायदा","note":"सारे numbers उदाहरण हैं। हर जगह एक ही currency रखिए।"},"canvas":{"fields":[["result","किसे, कौन-सा नतीजा चाहिए?"],["today","आज कैसे होता है? Steps, समय और गलतियाँ"],["remove","कौन-से steps पूरी तरह हट सकते हैं?"],["ai","AI क्या करेगा, और किस जानकारी से?"],["people","इंसान या सीधे code के पास क्या रहेगा, और क्यों?"],["fail","AI गलत हो या पक्का न हो, तब क्या होगा?"],["proof","जाँचेंगे कैसे, और किस बात पर रुक जाएँगे?"]],"copy":"Sheet copy करें","copied":"Copy हो गई","title":"AI-first workflow sheet"},"next":{"stem":"Refund मिल सकता है, बस","unit":"दिन के अंदर।","temp":"Temperature","go":"अगला token चुनें","got":"चुना गया","note":"शुरुआती probabilities काल्पनिक हैं। Temperature का हिसाब असली है।"},"retrieve":{"label":"दुकान से पूछिए","value":"How many days for a refund?","tries":["How many days for a refund?","Can I get my money back?","Is delivery free?"],"score":"एक जैसे शब्द","found":"Model को भेजा गया text","none":"इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।"},"strict":{"label":"जवाब देने से पहले कितने शब्द मिलने चाहिए","ok":"सही","bad":"गलत जवाब","miss":"छूटा हुआ जवाब","refused":"कहता है कि नहीं पता","answered":"यहाँ से जवाब देता है:","sum":"{r} सही, {w} गलत, {m} छूटे"},"cost":{"q":"रोज़ कितने सवाल","i":"हर सवाल में input tokens","o":"हर सवाल में output tokens","pi":"दस लाख input tokens का price","po":"दस लाख output tokens का price","out":"30 दिन का खर्च","note":"ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।"}},"shop":{"policies":{"delivery":"Delivery takes 3 to 5 working days. Delivery is free above Rs 499.","refund":"A refund is possible within 7 days of delivery if the item is unused.","exchange":"A damaged item can be exchanged for free within 15 days of delivery.","payment":"You can pay by UPI, card or cash on delivery.","support":"Support is open 10 am to 6 pm, Monday to Saturday."},"common":["a","an","and","are","be","by","can","do","for","have","how","i","if","in","is","it","many","my","of","on","or","the","to","we","what","when","you","your"],"cases":[["How many days do I have for a refund?","refund"],["Is UPI ok?","payment"],["When is support open?","support"],["Do you sell laptops?",null],["Do you offer weekend jobs, two days a week?",null],["Can I get my money back?","refund"]]}}</script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -58,6 +58,20 @@ Put in honest numbers. Do not forget the time that people spend checking.
 
 Saved time becomes money only if somebody uses it for something else. Ask what the team will do with those hours. And if halving your estimate kills the project, it was never strong.
 
+## The same method in code
+
+This file takes a problem through the six steps and prints a decision. It covers the four examples above, and adds two that end in "no". Run it with `python use_case.py`, then replace one problem with yours.
+
+@code use_case.py
+
+The law office is the one to study. The AI works, and the project still loses money, because checking takes longer than doing the work.
+
+## What every code file here is worth
+
+A client never asks for `evals.py`. This is what you would be selling:
+
+@uses
+
 ## Pitch it in five lines
 
 `Problem: who suffers, how often, and what it costs today.`

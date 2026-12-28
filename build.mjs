@@ -9,7 +9,7 @@ const UI = {
     site: "Make me job ready for AI",
     other: "हिन्दी", otherLang: "hi", otherLabel: "Read this page in Hindi",
     description: "A free, beginner-friendly course in applied AI, in English and Hindi, with working code and a quiz that marks you honestly.",
-    intro: "Learn to think AI-first, build and test a real support bot, understand models and LoRA, and turn all of it into something a business would pay for. In English and Hindi.",
+    intro: "Learn to think AI-first, build and test a real support bot, learn to prompt every major model, understand LoRA, and turn all of it into a job or a one-person business. In English and Hindi.",
     start: "Start lesson 1", resume: "Continue with lesson",
     old: "Old habit", first: "AI-first", parts: ["Change how you think", "Build and test the bot", "Models and LoRA", "Turn it into value"],
     hero: { ask: "Your team spends 3 hours a day answering the same customer emails. What is the AI-first move?", options: [
@@ -21,7 +21,7 @@ const UI = {
     no: "No.", lesson: "Lesson", marks: "Marks",
     needs: "What you need", needsList: ["A phone is enough for reading and for the quizzes.", "A computer with Python for the code, from lesson 5 onwards.", "No maths degree and no paid account."],
     test: "Test yourself", testNote: "Your marks count the first answer. After that you can try the others.",
-    clear: "Clear this test", tryIt: "Your turn", copy: "Copy", copied: "Copied", download: "Download",
+    clear: "Clear this test", tryIt: "Your turn", use: "Business use", copy: "Copy", copied: "Copied", download: "Download",
     prev: "Previous", next: "Next", lessons: "Lessons", skip: "Skip to the lesson",
     footer: "Prices, models and job figures were checked in December 2026. They change quickly, so check again before you rely on them.",
     saved: "Your marks are saved only in this browser.",
@@ -31,7 +31,7 @@ const UI = {
     site: "मुझे AI की नौकरी के लिए तैयार करो",
     other: "English", otherLang: "en", otherLabel: "यह page अंग्रेज़ी में पढ़ें",
     description: "Applied AI का मुफ़्त course, हिंदी और अंग्रेज़ी में, चलने वाले code और ईमानदारी से number देने वाले quiz के साथ।",
-    intro: "AI-first सोचना सीखिए, एक असली support bot बनाकर जाँचिए, models और LoRA को समझिए, और इस सब को ऐसी चीज़ में बदलिए जिसके लिए कोई business पैसे दे। हिंदी और अंग्रेज़ी में।",
+    intro: "AI-first सोचना सीखिए, एक असली support bot बनाकर जाँचिए, हर बड़े model को prompt करना सीखिए, LoRA को समझिए, और इस सब को नौकरी या एक इंसान के business में बदलिए। हिंदी और अंग्रेज़ी में।",
     start: "Lesson 1 शुरू करें", resume: "यहाँ से आगे बढ़ें: lesson",
     old: "पुरानी आदत", first: "AI-first", parts: ["सोच बदलिए", "Bot बनाइए और जाँचिए", "Models और LoRA", "इसे फ़ायदे में बदलिए"],
     hero: { ask: "आपकी team रोज़ 3 घंटे customers के एक जैसे emails का जवाब देती है। AI-first क़दम क्या है?", options: [
@@ -43,7 +43,7 @@ const UI = {
     no: "क्र.", lesson: "Lesson", marks: "अंक",
     needs: "क्या-क्या चाहिए", needsList: ["पढ़ने और quiz के लिए phone काफ़ी है।", "Lesson 5 से code के लिए Python वाला computer।", "न maths की degree चाहिए, न paid account।"],
     test: "अपनी जाँच कीजिए", testNote: "अंक पहले जवाब पर मिलते हैं। उसके बाद बाकी विकल्प भी आज़मा सकते हैं।",
-    clear: "यह test मिटाएँ", tryIt: "अब आपकी बारी", copy: "Copy करें", copied: "Copy हो गया", download: "Download करें",
+    clear: "यह test मिटाएँ", tryIt: "अब आपकी बारी", use: "Business में इस्तेमाल", copy: "Copy करें", copied: "Copy हो गया", download: "Download करें",
     prev: "पिछला", next: "अगला", lessons: "सभी lessons", skip: "सीधे lesson पर जाएँ",
     footer: "Prices, models और नौकरियों के आँकड़े दिसंबर 2026 में जाँचे गए थे। ये जल्दी बदलते हैं, इसलिए भरोसा करने से पहले दोबारा देख लीजिए।",
     saved: "आपके अंक सिर्फ़ इसी browser में save होते हैं।",
@@ -53,6 +53,13 @@ const UI = {
 
 const DEMO = {
   en: {
+    prompt: { family: "Model family", families: { claude: "Claude", gpt: "GPT", gemini: "Gemini", open: "Open models" },
+      fields: [["role", "Role, in one line"], ["task", "Task"], ["facts", "Facts"], ["limits", "Limits, and what to do when unsure"], ["format", "Format"], ["example", "One example"]],
+      start: { role: "You are the support assistant for a small shop.", task: "Reply to this customer: The cup arrived broken. What now?", facts: "A damaged item can be exchanged for free within 15 days of delivery.", limits: "Use only the facts given. If they do not cover it, say that a person will call back.", format: "At most two short sentences.", example: "Customer: Do you repair phones?\nReply: Our policies do not cover repairs. A person will call you back." },
+      why: { claude: "Tags around each part, long material first, the task last.", gpt: "Headings in the developer message: identity, instructions, examples, then context. The task goes in the user message.", gemini: "Role, limits and format first. Then the facts, and the question at the very end.", open: "Plain messages. The model's own chat template adds the hidden markers." },
+      missing: "Still empty", costs: { role: "the model will guess who it is", task: "the model will guess what you want", facts: "the model will invent them", limits: "it will not know when to stop", format: "you will get whatever shape it likes", example: "it has never seen what good looks like" }, above: "Based on the information above:", copy: "Copy the prompt", copied: "Copied" },
+    solo: { clients: "Customers", price: "Price per customer, per month", hours: "Hours of work per customer, per month", other: "Hours for selling, support and admin, per month", tools: "Tools and other costs, per month", left: "Left before tax", perHour: "Left per hour worked", total: "Hours worked in the month", lose: "Left if your biggest customer leaves", busy: "That is more than 180 hours. You have hired yourself twice.", note: "All numbers are examples, not a forecast. Customers are counted as equal. Use one currency everywhere." },
+    mock: { go: "Ask me a question", again: "Next question", show: "Show the answer", label: "Question for you" },
     fit: { name: "Your task", ph: "For example: reply to customer reviews", qs: ["A fixed rule or formula fully decides the answer", "I can give the AI all the facts it needs", "I can check the result faster than doing it myself", "A mistake is cheap and easy to undo"], yes: "Yes", no: "No",
       out: { rule: ["Use plain code or a spreadsheet.", "A rule that never changes does not need a model that guesses."], facts: ["Collect the facts first.", "Without them the AI will fill the gaps with confident fiction."], check: ["Keep the work. Use AI for ideas and questions only.", "If you cannot check it, you cannot sign it."], draft: ["AI drafts, and you approve each one.", "You can check it quickly, but a mistake would hurt."], full: ["Hand it over, and check a sample.", "Mistakes are cheap and visible. Read some every week, because cheap is not the same as never."] } },
     memory: { size: "Weights, in billions", bits: "Bits per weight", out: "The weights alone need about", note: "Billions of weights × bits ÷ 8 = GB. Real files in 4-bit formats are often a little larger." },
@@ -66,6 +73,13 @@ const DEMO = {
     cost: { q: "Questions per day", i: "Input tokens per question", o: "Output tokens per question", pi: "Price per million input tokens", po: "Price per million output tokens", out: "Cost for 30 days", note: "The prices above are examples, not a quote. The result is in the same currency as your prices." },
   },
   hi: {
+    prompt: { family: "Model का परिवार", families: { claude: "Claude", gpt: "GPT", gemini: "Gemini", open: "Open models" },
+      fields: [["role", "भूमिका, एक line में"], ["task", "काम"], ["facts", "जानकारी"], ["limits", "सीमाएँ, और पक्का न हो तो क्या करना है"], ["format", "Format"], ["example", "एक उदाहरण"]],
+      start: { role: "आप एक छोटी दुकान के support assistant हैं।", task: "इस customer को जवाब दीजिए: Cup टूटा हुआ आया है। अब क्या करें?", facts: "टूटा या ख़राब सामान delivery के 15 दिन के अंदर मुफ़्त बदला जा सकता है।", limits: "सिर्फ़ दी गई जानकारी इस्तेमाल कीजिए। उसमें बात न हो, तो कहिए कि हमारी team call करेगी।", format: "ज़्यादा से ज़्यादा दो छोटे वाक्य।", example: "Customer: क्या आप phone ठीक करते हैं?\nजवाब: हमारी policy में repair शामिल नहीं है। हमारी team आपको call करेगी।" },
+      why: { claude: "हर हिस्सा tags में, लंबी सामग्री पहले, काम सबसे आख़िर में।", gpt: "Developer message में headings: पहचान, निर्देश, उदाहरण, फिर संदर्भ। काम user message में जाता है।", gemini: "भूमिका, सीमाएँ और format पहले। फिर जानकारी, और सवाल सबसे आख़िर में।", open: "सीधे-सादे messages। छिपे हुए निशान model का अपना chat template लगाता है।" },
+      missing: "अभी ख़ाली है", costs: { role: "model अंदाज़ा लगाएगा कि वह कौन है", task: "model अंदाज़ा लगाएगा कि आपको क्या चाहिए", facts: "model इसे गढ़ लेगा", limits: "उसे पता नहीं होगा कि कहाँ रुकना है", format: "जैसा उसका मन, वैसा जवाब", example: "उसने देखा ही नहीं कि अच्छा जवाब कैसा होता है" }, above: "ऊपर दी गई जानकारी के आधार पर:", copy: "Prompt copy करें", copied: "Copy हो गया" },
+    solo: { clients: "Customers", price: "हर customer से महीने की क़ीमत", hours: "हर customer पर महीने में काम के घंटे", other: "Sales, support और दफ़्तरी काम के घंटे, महीने में", tools: "Tools और बाकी खर्च, महीने में", left: "Tax से पहले बचा", perHour: "काम के हर घंटे पर बचा", total: "महीने में काम के घंटे", lose: "सबसे बड़ा customer चला जाए, तो बचेगा", busy: "यह 180 घंटे से ज़्यादा है। आपने ख़ुद को दो बार नौकरी पर रख लिया है।", note: "सारे numbers उदाहरण हैं, अनुमान नहीं। सभी customers बराबर माने गए हैं। हर जगह एक ही currency रखिए।" },
+    mock: { go: "मुझसे सवाल पूछो", again: "अगला सवाल", show: "जवाब दिखाओ", label: "आपके लिए सवाल" },
     fit: { name: "आपका काम", ph: "जैसे: customers के reviews का जवाब देना", qs: ["जवाब पूरी तरह किसी तय नियम या formula से निकलता है", "AI को सारी ज़रूरी जानकारी दी जा सकती है", "ख़ुद करने से जल्दी नतीजा जाँचा जा सकता है", "गलती सस्ती है और आसानी से सुधर सकती है"], yes: "हाँ", no: "नहीं",
       out: { rule: ["सीधा code या spreadsheet लीजिए।", "जो नियम कभी नहीं बदलता, उसे अंदाज़ा लगाने वाला model नहीं चाहिए।"], facts: ["पहले जानकारी जुटाइए।", "उसके बिना AI ख़ाली जगह को पूरे भरोसे से कहानी से भर देगा।"], check: ["काम अपने पास रखिए। AI से सिर्फ़ ideas और सवाल लीजिए।", "जिसे जाँच नहीं सकते, उस पर दस्तख़त भी नहीं कर सकते।"], draft: ["Draft AI बनाए, हर एक को मंज़ूरी आप दें।", "जाँचना जल्दी हो जाता है, पर गलती चुभेगी।"], full: ["सौंप दीजिए, और कुछ नमूने जाँचते रहिए।", "गलती सस्ती है और दिख जाती है। फिर भी हर हफ़्ते कुछ पढ़िए, क्योंकि सस्ती का मतलब कभी नहीं, यह नहीं होता।"] } },
     memory: { size: "Weights, अरब में", bits: "हर weight के bits", out: "सिर्फ़ weights के लिए चाहिए क़रीब", note: "अरब weights × bits ÷ 8 = GB। 4-bit वाली असली files अक्सर थोड़ी बड़ी होती हैं।" },
@@ -77,6 +91,38 @@ const DEMO = {
     retrieve: { label: "दुकान से पूछिए", value: "How many days for a refund?", tries: ["How many days for a refund?", "Can I get my money back?", "Is delivery free?"], score: "एक जैसे शब्द", found: "Model को भेजा गया text", none: "इस सवाल का कोई शब्द किसी policy में नहीं है। जिस bot में बचाव का इंतज़ाम नहीं, वह अब कुछ गढ़ देगा।" },
     strict: { label: "जवाब देने से पहले कितने शब्द मिलने चाहिए", ok: "सही", bad: "गलत जवाब", miss: "छूटा हुआ जवाब", refused: "कहता है कि नहीं पता", answered: "यहाँ से जवाब देता है:", sum: "{r} सही, {w} गलत, {m} छूटे" },
     cost: { q: "रोज़ कितने सवाल", i: "हर सवाल में input tokens", o: "हर सवाल में output tokens", pi: "दस लाख input tokens का price", po: "दस लाख output tokens का price", out: "30 दिन का खर्च", note: "ऊपर के prices सिर्फ़ उदाहरण हैं। नतीजा उसी currency में है जिसमें आपने prices लिखे।" },
+  },
+};
+
+// What each code file is worth to a business. Shown under the code, and as a list by @uses.
+const USES = {
+  en: {
+    "hello.py": "The first call. Any text job that a person repeats: a summary, a translation, a first draft.",
+    "sort.py": "Send each message to the right team, urgent ones first. Measure the minutes until someone picks it up.",
+    "claude.py": "First-line customer replies that stay inside your policy. Measure how many need no change.",
+    "shop.py": "Find the right policy or page in seconds. Suits help desks, HR rules and course handbooks.",
+    "bot.py": "Answer routine questions day and night, and pass on the rest. Measure questions settled without staff, and wrong answers per 100.",
+    "evals.py": "Know before launch whether a change helped. It protects every other use case on this list.",
+    "agent.py": "Look things up in a company system, such as an order status. Measure the calls and emails avoided.",
+    "lora_math.py": "No direct business use. It lets you explain to a client why a LoRA is small and cheap to store.",
+    "train.jsonl": "Your approved past work, such as replies that staff have checked. This is what the business really owns.",
+    "train_lora.py": "One fixed style or label set at high volume, on a small model you control. Measure edits per 100 results.",
+    "compare_lora.py": "The proof for the person who pays: the same questions, before and after training.",
+    "use_case.py": "Decide what to build, and what not to. Measure money saved after checking time.",
+  },
+  hi: {
+    "hello.py": "पहली call। Text का कोई भी काम जो कोई बार-बार करता है: सार, अनुवाद, पहला draft।",
+    "sort.py": "हर message सही team तक, ज़रूरी वाले पहले। नापिए कि किसी के उठाने तक कितने minutes लगे।",
+    "claude.py": "Customers को पहला जवाब, जो आपकी policy के अंदर रहे। नापिए कि कितने जवाब बिना बदले भेजे गए।",
+    "shop.py": "सही policy या page कुछ seconds में। Help desk, HR के नियम और course की handbook के लिए।",
+    "bot.py": "रोज़ के सवालों का दिन-रात जवाब, बाकी इंसान को। नापिए कि कितने सवाल staff के बिना निपटे, और हर 100 में कितने जवाब गलत थे।",
+    "evals.py": "Launch से पहले पता चले कि बदलाव से फ़ायदा हुआ या नहीं। इस list का हर दूसरा use case इसी के भरोसे है।",
+    "agent.py": "Company के system में कुछ देखना, जैसे order का status। नापिए कि कितनी calls और emails बचीं।",
+    "lora_math.py": "सीधा business इस्तेमाल नहीं। इससे आप client को समझा सकते हैं कि LoRA छोटा और रखने में सस्ता क्यों है।",
+    "train.jsonl": "आपका मंज़ूर किया हुआ पुराना काम, जैसे staff के जाँचे हुए जवाब। Business की असली पूँजी यही है।",
+    "train_lora.py": "एक तय अंदाज़ या label, भारी मात्रा में, अपने छोटे model पर। नापिए कि हर 100 नतीजों में कितने सुधारने पड़े।",
+    "compare_lora.py": "पैसे देने वाले के लिए सबूत: वही सवाल, training से पहले और बाद।",
+    "use_case.py": "तय कीजिए कि क्या बनाना है और क्या नहीं। नापिए कि जाँच का समय घटाकर कितना पैसा बचा।",
   },
 };
 
@@ -102,6 +148,7 @@ const inline = (s) =>
     .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>');
 
 function blocks(lines, ui) {
+  const uses = USES[ui.otherLang === "hi" ? "en" : "hi"];
   const out = [];
   let list = null;
   const close = () => { if (list) out.push(`</${list}>`); list = null; };
@@ -122,7 +169,9 @@ function blocks(lines, ui) {
       out.push(`<dl class="shift"><div><dt>${ui.old}</dt><dd>${inline(m[1])}</dd></div><div><dt>${ui.first}</dt><dd>${inline(m[2])}</dd></div></dl>`);
     } else if ((m = line.match(/^@demo (\w+)/))) out.push(`<div class="demo" data-demo="${m[1]}"></div>`);
     else if ((m = line.match(/^@code ([\w.]+)/))) {
-      out.push(`<figure class="code"><figcaption><span>${m[1]}</span><button type="button" data-copy hidden>${ui.copy}</button><a href="../code/${m[1]}" download>${ui.download}</a></figcaption><pre tabindex="0" lang="en"><code>${esc(read(`docs/code/${m[1]}`).trimEnd())}</code></pre></figure>`);
+      out.push(`<figure class="code"><figcaption><span>${m[1]}</span><button type="button" data-copy hidden>${ui.copy}</button><a href="../code/${m[1]}" download>${ui.download}</a></figcaption><pre tabindex="0" lang="en"><code>${esc(read(`docs/code/${m[1]}`).trimEnd())}</code></pre><p class="use"><b>${ui.use}:</b> ${inline(uses[m[1]])}</p></figure>`);
+    } else if (line === "@uses") {
+      out.push(`<dl class="uses">${Object.entries(uses).map(([file, use]) => `<div><dt lang="en"><code>${file}</code></dt><dd>${inline(use)}</dd></div>`).join("")}</dl>`);
     } else if ((m = line.match(/^@bars (.+)/))) {
       const rows = m[1].split(" | ").map((r) => r.split("=")).sort((a, b) => b[1] - a[1]);
       out.push(`<ul class="bars">${rows.map(([k, v]) => `<li><span>${esc(k)}</span><b>${v}%</b><i style="width:${v}%"></i></li>`).join("")}</ul>`);
@@ -203,6 +252,9 @@ ${body}
 
 // The first lesson of each part. The names are in UI.parts.
 const PARTS = ["the-job", "first-call", "models", "use-cases"];
+
+const samples = readdirSync("docs/code").filter((f) => /\.(py|jsonl)$/.test(f)).sort().join();
+for (const lang of ["en", "hi"]) if (Object.keys(USES[lang]).sort().join() !== samples) throw new Error(`${lang}: every code file needs a business use`);
 
 const files = readdirSync("content/en").sort();
 if (files.join() !== readdirSync("content/hi").sort().join()) throw new Error("English and Hindi lessons do not match");

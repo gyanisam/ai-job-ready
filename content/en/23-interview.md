@@ -1,26 +1,23 @@
-title: Resume and interview
+title: The interview
 lead: You have done the work. Now say it clearly, without the word "passionate".
 
 @shift I list the AI tools that I have used. | I explain what I handed to AI, what I kept, and how I knew that it was right.
 
-## Fix the resume
+## Your 90-second story
 
-Describe what you built, how you measured it and what changed.
+Most interviews open with "Tell me about yourself" or "Tell me about your project". Prepare one answer for both:
 
-Weak: `Worked on AI chatbot using latest technologies.`
+1. The problem, and who had it.
+2. How the work was done before.
+3. What you handed to AI, and what you kept.
+4. How you tested it, with the number.
+5. What still goes wrong.
 
-Strong: `Built a support bot for a 5-policy shop using RAG. Raised the eval score from 4/6 to 28/30 and added refusals for questions outside the policies.`
-
-Use your own true numbers. You will be asked how you got them.
-
-- Keep it to one page if you are starting out.
-- Put the project link near the top, and check it on your phone.
-- Use the words from the job ad where they are honestly true of you.
-- Remove every tool that you could not discuss for two minutes.
+Your resume from lesson {{resume}} makes the claims. This story proves them.
 
 ## Questions to practise
 
-Answer aloud first. Then open the card.
+These nine come first. Answer aloud, then open the card. Lesson {{questions}} has forty more, by topic and by role.
 
 @card Why do LLMs hallucinate, and what do you do about it?
 They predict likely text and do not check facts. I supply the facts through retrieval, tell the model to answer only from them, refuse when the match is weak, and measure all of it with evals.
@@ -76,12 +73,12 @@ Record yourself explaining your project in 90 seconds. Listen to it once. It wil
 * Say so, then explain how you would find out | Correct. You taught a bot to do this in lesson {{i-dont-know}}. Your turn.
 - Blame the Wi-Fi | It is an in-person interview.
 
-? Which line belongs on the resume?
-- Passionate AI enthusiast and visionary | So is everyone in the pile. It is a very visionary pile.
-- Skills: AI, ML, DL, NLP, CV, GenAI, MS Word | One of those is true, and it is MS Word.
-* Raised the eval score from 4/6 to 28/30 by adding meaning-based search | Correct, as long as it is true and you can explain it.
+? "Tell me about your project." How do you begin?
+- With the history of artificial intelligence, from 1950 | They have a meeting at four. In this century.
+- With the list of libraries | Your shopping list is noted. What did you make?
+* With the problem and the person who had it | Correct. The technology makes sense only after that.
 
-? You apply to 200 jobs with one resume and hear nothing. What now?
-* Send fewer, adapt each one, and lead with the project | Correct. Aim before you fire.
-- Send 400 | The definition of a training loop that is not learning.
-- Add a photo in sunglasses | Now they remember you. Not helpfully.
+? The interviewer says your project has a weakness. What do you do?
+* Agree if it is true, and say what you would change | Correct. They are testing how you take feedback, not your pride.
+- Defend it to the end | You won the argument. Someone else won the job.
+- Say that AI wrote that part | Then perhaps they should interview the AI.
