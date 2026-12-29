@@ -6,7 +6,7 @@ lead: AI makes it possible for one person to do the work of several roles. It do
 ## Sell first, build second
 
 1. **Pick one kind of customer you can reach this week.** Choose clinics in your area, tutors or small exporters, not "businesses".
-2. **Find a job they already pay for** in money or in lost evenings. Use the six steps from lesson {{use-cases}}.
+2. **Find a job they already pay for** in money or in lost evenings. Use the six steps from lesson {{use-cases}}, and the research from lesson {{business-research}}.
 3. **Offer one result at one price.** Try `Every customer message answered or passed to you within 10 minutes`, not `AI solutions`.
 4. **Do it by hand for the first customer.** You will learn what really goes wrong.
 5. **Then automate the step that hurts most.** Leave the rest alone until it hurts too.
