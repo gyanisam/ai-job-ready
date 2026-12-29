@@ -11,7 +11,7 @@ const UI = {
     description: "A free, beginner-friendly course in applied AI, in English and Hindi, with working code and a quiz that marks you honestly.",
     intro: "Learn to think AI-first, build a real support bot and put it online, learn to prompt every major model, understand LoRA, and turn all of it into a job or a one-person business. In English and Hindi.",
     start: "Start lesson 1", resume: "Continue with lesson",
-    old: "Old habit", first: "AI-first", parts: ["Change how you think", "Build it, test it, launch it", "Models and LoRA", "Turn it into value"],
+    old: "Old habit", first: "AI-first", parts: ["Change how you think", "Build it, test it, launch it", "Models and LoRA", "Turn it into value", "For program managers"],
     hero: { ask: "Your team spends 3 hours a day answering the same customer emails. What is the AI-first move?", options: [
       { text: "Use AI to make the replies sound nicer", note: "Still 3 hours, now with better adjectives. That is AI as lipstick." },
       { text: "Replace the whole team with a bot by Friday", note: "On Monday the bot will promise someone a free fridge. Who will notice?" },
@@ -33,7 +33,7 @@ const UI = {
     description: "Applied AI का मुफ़्त course, हिंदी और अंग्रेज़ी में, चलने वाले code और ईमानदारी से number देने वाले quiz के साथ।",
     intro: "AI-first सोचना सीखिए, एक असली support bot बनाकर online डालिए, हर बड़े model को prompt करना सीखिए, LoRA को समझिए, और इस सब को नौकरी या एक इंसान के business में बदलिए। हिंदी और अंग्रेज़ी में।",
     start: "Lesson 1 शुरू करें", resume: "यहाँ से आगे बढ़ें: lesson",
-    old: "पुरानी आदत", first: "AI-first", parts: ["सोच बदलिए", "बनाइए, जाँचिए, online डालिए", "Models और LoRA", "इसे फ़ायदे में बदलिए"],
+    old: "पुरानी आदत", first: "AI-first", parts: ["सोच बदलिए", "बनाइए, जाँचिए, online डालिए", "Models और LoRA", "इसे फ़ायदे में बदलिए", "Program managers के लिए"],
     hero: { ask: "आपकी team रोज़ 3 घंटे customers के एक जैसे emails का जवाब देती है। AI-first क़दम क्या है?", options: [
       { text: "AI से जवाबों की भाषा सुंदर करवाना", note: "घंटे अब भी 3, बस विशेषण बेहतर। यह AI नहीं, lipstick है।" },
       { text: "शुक्रवार तक पूरी team की जगह bot लगा देना", note: "सोमवार को bot किसी को मुफ़्त fridge का वादा कर देगा। पकड़ेगा कौन?" },
@@ -159,7 +159,7 @@ const inline = (s) =>
     .replace(/\{\{([\w-]+)\}\}/g, (_, slug) => `<a href="${slug}.html">${lessonNumber(slug)}</a>`)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\((https:[^)]+|[\w-]+\.html)\)/g, '<a href="$2">$1</a>');
 
 function blocks(lines, ui) {
   const uses = USES[ui.otherLang === "hi" ? "en" : "hi"];
@@ -184,6 +184,9 @@ function blocks(lines, ui) {
     } else if ((m = line.match(/^@demo (\w+)/))) out.push(`<div class="demo" data-demo="${m[1]}"></div>`);
     else if ((m = line.match(/^@code ([\w.]+)/))) {
       out.push(`<figure class="code"><figcaption><span>${m[1]}</span><button type="button" data-copy hidden>${ui.copy}</button><a href="../code/${m[1]}" download>${ui.download}</a></figcaption><pre tabindex="0" lang="en"><code>${esc(read(`docs/code/${m[1]}`).trimEnd())}</code></pre><p class="use"><b>${ui.use}:</b> ${inline(uses[m[1]])}</p></figure>`);
+    } else if (line === "@desk") {
+      const words = JSON.parse(read(`pages/${ui.otherLang === "hi" ? "en" : "hi"}/desk.json`));
+      out.push(`<div id="desk"></div><script type="application/json" id="desk-data">${JSON.stringify(words).replace(/</g, "\\u003c")}</script>`);
     } else if (line === "@uses") {
       out.push(`<dl class="uses">${Object.entries(uses).map(([file, use]) => `<div><dt lang="en"><code>${file}</code></dt><dd>${inline(use)}</dd></div>`).join("")}</dl>`);
     } else if ((m = line.match(/^@bars (.+)/))) {
@@ -266,14 +269,14 @@ function page({ lang, title, description, body, path, slug = "" }) {
 ${body}
 <footer class="foot"><p>${ui.footer}</p><p>${ui.saved}</p></footer>
 <script type="application/json" id="data">${JSON.stringify({ ui: { ...ui.js, copied: ui.copied, resume: ui.resume }, demo: DEMO[lang], shop: SHOP }).replace(/</g, "\\u003c")}</script>
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js" defer></script>${body.includes('id="desk"') ? '\n<script src="../assets/desk.js" defer></script>' : ""}
 </body>
 </html>
 `;
 }
 
 // The first lesson of each part. The names are in UI.parts.
-const PARTS = ["the-job", "first-call", "models", "use-cases"];
+const PARTS = ["the-job", "first-call", "models", "use-cases", "pm-apps"];
 
 const samples = readdirSync("docs/code").filter((f) => /\.(py|jsonl)$/.test(f)).sort().join();
 for (const lang of ["en", "hi"]) if (Object.keys(USES[lang]).sort().join() !== samples) throw new Error(`${lang}: every code file needs a business use`);
@@ -282,7 +285,7 @@ const files = readdirSync("content/en").sort();
 if (files.join() !== readdirSync("content/hi").sort().join()) throw new Error("English and Hindi lessons do not match");
 
 // Pages without a number or a quiz.
-const EXTRAS = ["plan.md", "glossary.md"];
+const EXTRAS = ["desk.md", "plan.md", "glossary.md"];
 
 for (const lang of ["en", "hi"]) {
   const ui = UI[lang];
