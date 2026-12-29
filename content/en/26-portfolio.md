@@ -22,7 +22,9 @@ If a real person uses it even for a week, you will have better stories than most
 3. Run the evals and write down the score.
 4. Fix the biggest cause of failure. Run them again.
 5. Add refusals, limits and logs.
-6. Put it online, and let five people try to break it.
+6. Put it online, and let five people try to break it. Lesson {{ship}} shows how.
+
+Lesson {{capstone}} turns this order into a plan with seven gates.
 
 ## The README that gets read
 

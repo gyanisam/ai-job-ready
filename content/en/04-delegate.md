@@ -24,7 +24,7 @@ A model starts every new chat knowing nothing about your situation. Give it what
 4. **Limits.** What it must not do or assume.
 5. **Doubt.** Ask it to list what is missing or uncertain, before it starts.
 
-Collecting the right material is often called **context engineering**. It usually matters more than clever wording.
+Collecting the right material is often called **context engineering**. It usually matters more than clever wording. Lesson {{context}} goes deeper.
 
 ## Check it like you mean it
 
