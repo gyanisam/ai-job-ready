@@ -340,6 +340,33 @@ const demos = {
     draw();
   },
 
+  research(root, t) {
+    const boxes = Object.fromEntries(t.fields.map(([key, , value]) => [key, el("textarea", { id: `research-${key}`, rows: 2, value })]));
+    const out = el("pre", { tabIndex: 0 });
+    let step = 0;
+    const draw = () => {
+      out.textContent = t.prompts[step][1].replace(/\{(\w+)\}/g, (_, key) => boxes[key].value.trim() || "...");
+      buttons.forEach((button, i) => button.setAttribute("aria-pressed", i === step));
+    };
+    const buttons = t.prompts.map(([name], i) => {
+      const button = el("button", { type: "button", textContent: name });
+      button.addEventListener("click", () => { step = i; draw(); });
+      return button;
+    });
+    const fields = t.fields.map(([key, label]) => {
+      boxes[key].addEventListener("input", draw);
+      return el("div", {}, el("label", { htmlFor: boxes[key].id, textContent: label }), boxes[key]);
+    });
+    const copy = el("button", { type: "button", textContent: t.copy, hidden: !navigator.clipboard });
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(out.textContent); } catch { return; }
+      copy.textContent = t.copied;
+      setTimeout(() => { copy.textContent = t.copy; }, 1800);
+    });
+    root.append(el("div", { className: "fields" }, ...fields), el("p", { className: "label", textContent: t.steps }), el("div", { className: "tries" }, ...buttons), out, copy);
+    draw();
+  },
+
   canvas(root, t) {
     let saved = {};
     try { saved = JSON.parse(store.get("canvas")) || {}; } catch { /* start empty */ }
